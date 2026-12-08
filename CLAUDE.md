@@ -38,6 +38,7 @@ on Vercel. The live WordPress site stays untouched until cut-over.
 | Pricing shown as **from $250/month + GST** (bookkeeping + BAS, fixed monthly fee). Prices are ex-GST everywhere on the site | 8 Dec 2026 |
 | Full-time outsourced staff still offered: Admin Assistant $2,800, Virtual Assistant $3,000, Experienced Bookkeeper $3,500 per month + GST (38 hrs/week, overseas-based, YFD-supported); on `/pricing/` | 8 Dec 2026 |
 | `/xero-courses/` is a full course page (not a holding page) | 8 Dec 2026 |
+| **No Thinkific** (too expensive for occasional sales). Plan, deferred until the owner asks: Stripe Payment Links (YFD has Stripe) for checkout + Articulate Rise "Publish to Web" exports hosted on this site at an unlisted, noindex path; the owner sends access and certificates by hand. Optional later: payment-verified access. Until then Enrol buttons go to the contact form | 8 Dec 2026 |
 | Enquiries go to **HubSpot** (via `/api/enquiry/`) | 8 Dec 2026 |
 | **No location pages.** "Brisbane-based, working with businesses Australia-wide." All four location URLs 301 to `/bookkeeping-services/` (22 clicks in 16 months between them). One address only: **Level 27, Santos Place, 32 Turbot Street, Brisbane City QLD 4000** | 8 Dec 2026 |
 | "Xero Training" is in the main menu → `/xero-courses/` | 8 Dec 2026 |
@@ -57,8 +58,7 @@ on Vercel. The live WordPress site stays untouched until cut-over.
   bookkeepers, CPA), Kim (bookkeeper/trainer, Certified Xero Advisor), Mary Ann (practice admin). Confirm before publishing.
 - Xero courses (from the old WooCommerce shop): Standard, Advanced, Payroll $199 each; Dual Certificate (any two) $300;
   Master Class (all three) $499. Self-paced, lifetime access, YFD certificate (not Xero's own certification).
-  "Enrol" buttons currently go to `/contact-us/?service=xero-training` (preselects the form); swap for Thinkific or
-  Stripe Payment Link URLs once they exist.
+  "Enrol" buttons go to `/contact-us/?service=xero-training` (preselects the form). Stripe Payment Links later (deferred).
 - Reviews: 5.0 on Google. The home page quotes three public Google reviews (Jon Harry, Marlene Curreen, Ben Price).
 - **Never present stock-photo models as YFD staff or clients.** Don't name clients (Plerion, Circumvent, Damn Secure)
   until the owner confirms they've agreed.
@@ -170,7 +170,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 
 1. Course prices ($199/$300/$499): GST-inclusive? Courses sell to consumers too, and Australian Consumer Law requires
    prices shown to consumers to include GST, so the site shows them without "+ GST".
-2. Is Thinkific confirmed (needs a paid plan for SCORM; courses are in Articulate Rise)? Or Stripe Payment Links for enrolment?
+2. Course checkout (deferred by the owner): needs the Rise web exports and three Stripe Payment Links. Not before asked.
 3. Trades/construction photos: none in the iStock set. Check the 10 unprocessed originals, or source new ones.
 4. `/individual-tax-services/` as the single tax page, and mentorship folded into CFO: confirm.
 5. OK to name Plerion / Circumvent / Damn Secure on the startups page?
@@ -187,7 +187,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 - [ ] Every KEEP page built (table above), so no KEEP URL 404s
 - [ ] `HUBSPOT_TOKEN` set; test enquiry received
 - [ ] Pixel, GA4
-- [ ] Thinkific live and course redirects repointed, before WordPress/Moodle are switched off; export the Moodle student list first
+- [ ] Export the Moodle/WooCommerce past-student list before WordPress/Moodle are switched off (course URLs already redirect to `/xero-courses/`)
 - [ ] Add domains in Vercel, apex primary; move DNS off Crazy Domains (Cloudflare suggested)
 - [ ] Submit the new sitemap in Search Console; watch Coverage and Performance for 4–6 weeks
 - [ ] Only then cancel Crazy Domains hosting, WordPress, the Moodle server
