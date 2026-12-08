@@ -224,3 +224,8 @@ p { margin: 0 0 1em; }
 .offices p { margin: 0; color: var(--muted); }
 .price-card > .btn:last-child, .price-card > .more:last-child { margin-top: auto; }
 .price-card > .btn:last-child { align-self: stretch; text-align: center; }
+
+/* Photos */
+.photo { margin: 0 0 24px; border-radius: var(--radius); overflow: hidden; background: var(--bg-soft); }
+.photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.aside .photo { margin-bottom: 18px; }

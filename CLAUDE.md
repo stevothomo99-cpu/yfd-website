@@ -53,9 +53,12 @@ on Vercel. The live WordPress site stays untouched until cut-over.
 - Phone **(07) 3707 3200**, email **helpme@yourfinancedept.com.au** (the old site's footer has a typo, `yourfinacedept`).
 - Address: Level 27, Santos Place (above). The old site also lists Eagle Farm, Sunshine Coast (Birtinya) and Sydney
   (Pyrmont) offices: not used, by decision.
-- Team (from the old "Who we are" page): Steve Thomas (Founder, CFO/Trainer, 15+ years CFO, often PE-backed growth
-  businesses), Phil Quinn (CFO, Chartered Accountant, 20+ years CFO/CEO), Joel and Andre (management accountants/
-  bookkeepers, CPA), Kim (bookkeeper/trainer, Certified Xero Advisor), Mary Ann (practice admin). Confirm before publishing.
+- **Team (confirmed by the owner, 8 Dec 2026):** Steve Thomas (Founder, CFO; 15+ years CFO, often PE-backed growth
+  businesses); Phil Quinn (CFO, Chartered Accountant, 20+ years CFO/CEO; operates under the YFD name, happy to be
+  listed); Joel Buenviaje (management accountant/bookkeeper; old site: CPA, ~10 years, lead financial modeller);
+  Andre De Belen and Joshy Manzano (roles and bios still needed; the old site copied Joel's bio onto Andre); Kim
+  (part-time admin & Xero trainer, Certified Xero Advisor). Mary Ann has left. The owner wants the team to look
+  stronger: do that with real experience, credentials and photos, never invented people or stock models.
 - Xero courses (from the old WooCommerce shop): Standard, Advanced, Payroll $199 each; Dual Certificate (any two) $300;
   Master Class (all three) $499. Self-paced, lifetime access, YFD certificate (not Xero's own certification).
   "Enrol" buttons go to `/contact-us/?service=xero-training` (preselects the form). Stripe Payment Links later (deferred).
@@ -139,9 +142,9 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 | `/payroll-management/` | Outsourced payroll | **Built** |
 | `/pricing/` | From $250/month; payroll and CFO quoted | **Built** |
 | `/contact-us/` | HubSpot enquiry form, one address | **Built** |
-| `/services-cfo/` | CFO, management accounting, cash flow, financial statements, mentorship | To build |
+| `/services-cfo/` | CFO, management accounting, cash flow, financial statements, mentorship; free Business Financial Performance Review offer | **Built** |
 | `/who-we-are/` | About + team | To build |
-| `/bookkeeping-for-the-trades/` | Trades & Construction niche (existing URL) | To build |
+| `/bookkeeping-for-the-trades/` | Trades & Construction niche: progress claims, TPAR, award payroll, Direct Costs, SiteMargin | **Built** (no trades photo yet) |
 | new, URL TBD | Tech & cybersecurity startups niche | To build (client names need consent) |
 | `/accounts-receivable-payable-services-arap/` | AR/AP (45 clicks) | To build |
 | `/individual-tax-services/` | Tax returns (absorbs small-business tax + income tax returns) | To build (provisional) |
@@ -174,7 +177,8 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 3. Trades/construction photos: none in the iStock set. Check the 10 unprocessed originals, or source new ones.
 4. `/individual-tax-services/` as the single tax page, and mentorship folded into CFO: confirm.
 5. OK to name Plerion / Circumvent / Damn Secure on the startups page?
-6. Testimonials beyond the three Google reviews; any client stories.
+6. Is the free Business Financial Performance Review (from the old home page, now on `/services-cfo/`) still offered?
+   Testimonials beyond the three Google reviews; any client stories.
 7. HubSpot: add `HUBSPOT_TOKEN`. There is ONE HubSpot account (YFD's); SiteMargin's key is a private app inside it.
    Recommended: a separate private app "YFD Website" (contacts.write + deals.write) so either key can be revoked alone;
    the owner may instead ask to copy SiteMargin's. Also create a YFD pipeline.
