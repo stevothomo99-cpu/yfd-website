@@ -61,6 +61,8 @@ const MOVED = [
   ['/income-tax-returns/', '/individual-tax-services/'],
   ['/accounting-bookkeeping-gold-coast/', '/bookkeeping-services/'],
   ['/accounting-sydney/', '/bookkeeping-services/'],
+  ['/accounting-brisbane/', '/bookkeeping-services/'],
+  ['/accounting-sunshine-coast/', '/bookkeeping-services/'],
   ['/product/xero-training-advanced/', '/xero-courses/'],
   ['/product/xero-training-master-class/', '/xero-courses/'],
   ['/product/xero-training-payroll/', '/xero-courses/'],
@@ -103,7 +105,7 @@ for (const [from, to] of MOVED) {
 const KEEP = [
   '/', '/bas/', '/who-we-are/', '/accounts-receivable-payable-services-arap/', '/pricing/',
   '/xero-courses/', '/bookkeeping-services/', '/services-cfo/', '/payroll-management/',
-  '/bookkeeping-for-the-trades/', '/accounting-sunshine-coast/', '/accounting-brisbane/',
+  '/bookkeeping-for-the-trades/',
   '/individual-tax-services/', '/contact-us/', '/blog/', '/ebs/',
   '/whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant/',
   '/6-common-bookkeeping-mistakes-on-your-xero-file-and-how-to-avoid-them/',

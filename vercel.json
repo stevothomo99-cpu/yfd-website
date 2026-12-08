@@ -93,6 +93,16 @@
       "statusCode": 301
     },
     {
+      "source": "/accounting-brisbane{/}?",
+      "destination": "/bookkeeping-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accounting-sunshine-coast{/}?",
+      "destination": "/bookkeeping-services/",
+      "statusCode": 301
+    },
+    {
       "source": "/product/(.*)",
       "destination": "/xero-courses/",
       "statusCode": 301

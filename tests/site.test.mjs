@@ -11,7 +11,7 @@ const OUT = new URL('../public/', import.meta.url).pathname;
 // anything else that doesn't exist are a bug. Remove entries as pages are built.
 const PLANNED = new Set([
   '/who-we-are/', '/services-cfo/', '/accounts-receivable-payable-services-arap/', '/xero-courses/',
-  '/bookkeeping-for-the-trades/', '/accounting-brisbane/', '/accounting-sunshine-coast/',
+  '/bookkeeping-for-the-trades/',
   '/individual-tax-services/', '/blog/', '/ebs/',
   '/whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant/',
   '/what-is-a-bank-reconciliation-and-why-does-your-business-need-it/',

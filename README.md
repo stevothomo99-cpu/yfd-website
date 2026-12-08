@@ -60,7 +60,6 @@ Without `HUBSPOT_TOKEN` the form shows "please call or email" instead of failing
 | `/contact-us/` | Contact + HubSpot enquiry form | **Built** |
 | `/bookkeeping-for-the-trades/` | Trades & Construction niche | To build |
 | new | Tech & cybersecurity startups niche | To build (needs Q5; URL TBD) |
-| `/accounting-brisbane/`, `/accounting-sunshine-coast/` | Location pages with real local content | To build |
 | `/accounts-receivable-payable-services-arap/` | AR/AP (45 clicks, kept) | To build |
 | `/individual-tax-services/` | Tax returns (absorbs small-business tax + income tax returns) | To build (Q3) |
 | `/xero-courses/` | Short page linking to the course platform | To build (Q4) |
@@ -78,7 +77,10 @@ Every KEEP URL above is checked by `tests/redirects.test.mjs` to make sure it is
 - Financial statements, income statements, cash flow, management accounting, virtual CFO, mentorship,
   the $50,000 mentor grant post → `/services-cfo/`
 - Small business tax, income tax returns → `/individual-tax-services/` *(provisional, Q3)*
-- Gold Coast, Sydney location pages → `/bookkeeping-services/` *(provisional, Q2)*
+- All four location pages (Brisbane, Sunshine Coast, Gold Coast, Sydney) → `/bookkeeping-services/`. Decided 8 Dec 2026:
+  YFD is Brisbane-based and works Australia-wide; one address (Level 27, Santos Place). The pages earned 22 clicks
+  in 16 months. Sunshine Coast local search is served by the separate Beyond the Cloud Bookkeeping site, which
+  still brings in leads; YFD shouldn't compete with it.
 - All course/shop plumbing (`/product/*`, `/courses/*`, `/product-category/*`, `/edwiser-*`, `/shop/`,
   `/shop-2/`, `/eb-*`, `/my-courses-new/`, `/short-courses/`, `/training-services/`) → `/xero-courses/`
   *(provisional: repoint to Thinkific once the school URL exists, Q4)*
@@ -89,7 +91,7 @@ Every KEEP URL above is checked by `tests/redirects.test.mjs` to make sure it is
 ## Open questions (brief §8)
 
 1. ~~Starting price~~ — from $250/month
-2. Gold Coast / Sydney: keep or redirect (currently redirected)
+2. ~~Location pages~~ — all redirected; "Australia-wide", one address
 3. `/financial-mentorship/` and `/individual-tax-services/`: separate pages? (currently: mentorship folded into CFO; tax kept as the one tax page)
 4. Thinkific confirmed?
 5. OK to name Plerion / Circumvent / Damn Secure?
