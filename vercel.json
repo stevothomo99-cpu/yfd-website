@@ -1,0 +1,203 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.yourfinancedept.com.au"
+        }
+      ],
+      "destination": "https://yourfinancedept.com.au/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/what-we-do{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-we-help{/}?",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bank-reconciliation{/}?",
+      "destination": "/bookkeeping-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-service-roles-whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant{/}?",
+      "destination": "/whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant/",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-statement-preparation{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/income-statement-preparation{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cash-flow-management{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/management-accounting-services{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hiring-virtual-cfo-services{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-mentorship{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-up-to-50000-towards-engaging-a-business-mentor-or-financial-advisor{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/small-business-tax-services{/}?",
+      "destination": "/individual-tax-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/income-tax-returns{/}?",
+      "destination": "/individual-tax-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accounting-bookkeeping-gold-coast{/}?",
+      "destination": "/bookkeeping-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/accounting-sydney{/}?",
+      "destination": "/bookkeeping-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/(.*)",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/(.*)",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/courses/(.*)",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/short-courses{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/training-services{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/eb-my-courses{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/eb-all-courses{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/my-courses-new{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop-2{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/edwiser-(.*)",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/category-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}
