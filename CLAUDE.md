@@ -111,6 +111,8 @@ tests/               redirect map, built-site checks, enquiry handler (npm test)
   buttons use `--blue-ink` `#0074A3`; bright blue is for accents and dark backgrounds.
 - Don't invent business policies, guarantees, response times or prices. Ask the owner. (Examples removed during the
   build: "no lock-in", "reply within one business day", "payroll priced per employee", "no set-up fee".)
+- Tone for trades owners: don't promise they'll "stay on the tools" (owner: most want to get OFF them). Promise
+  books sorted and the business running smoothly.
 - Use the search terms from brief §5 in titles/H1s: *outsourced bookkeeping*, *BAS agent*, *payroll outsourcing*,
   *Xero training*, *CFO services*, *bookkeeping services for small business*.
 - Contact-form text that ends up in HubSpot is HTML-escaped (notes render as HTML). Keep it that way.
