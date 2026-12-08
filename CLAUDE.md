@@ -234,18 +234,19 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 - **WP Ultimate Classic 2025** (WordPress hosting, active): hosts yourfinancedept.com.au (website IP 122.201.127.230)
   AND beyondthecloud.net.au, bizlearn.com.au, turbooutsourcing.com.au. **Do NOT cancel at cut-over**: only remove the
   YFD site from it once the domain points to Vercel. Beyond the Cloud still brings in leads.
-- **Linux Hosting – Premium Classic** (shared hosting): expired 8 Dec 2026, not renewed. Probably the old plan the sites
-  moved off in 2025; owner checking for any domains, email accounts or databases before it's deleted.
-- **Standard Linux Server** (self-managed VPS, `…syd02.dsuser.network`): renewed to 9 Jan 2027; probably Moodle (below).
+- **Linux Hosting – Premium Classic, primary domain bizlearn.com.au** (cPanel shared hosting, bought 28 Oct 2025):
+  **THIS is where Moodle lives**, at `https://yfd.bizlearn.com.au` (BizLearn-branded Moodle; the owner's "Moodle"
+  bookmark). Expired 8 Dec 2026; owner advised to renew one month to back it up. Has a Backup tab (full cPanel backup).
+- **Standard Linux Server** (self-managed VPS, IP 65.254.93.74, `…syd02.dsuser.network`): renewed by mistake to 9 Jan 2027;
+  nothing answers on it (HTTP timeout). A leftover from before Moodle moved. Let it lapse (auto-renew off).
 - Domain yourfinancedept.com.au registered to 29 Nov 2028. Email is on Microsoft 365, not Crazy Domains (to confirm).
 
 ## Moodle server (deadline ~8 Jan 2027)
 
-The Crazy Domains "Standard Linux Server" (self-managed AlmaLinux 9, no control panel; Crazy Domains server ID 23563711)
-almost certainly hosts the Moodle LMS that WordPress's Edwiser Bridge connects to (the website itself is hosted elsewhere
-and stayed up). It expired 8 Dec 2026; the owner renewed it for ONE month to back it up properly. Before ~8 Jan 2027:
-- [ ] Confirm it is Moodle (owner's browser has a "Moodle" bookmark; WordPress → Edwiser Bridge → Settings → Connection
-      shows the Moodle URL) and that nothing else (email, another site) runs on it
+**Correction (later 8 Dec 2026): Moodle is NOT on the Linux Server; it's on the bizlearn.com.au hosting,
+`https://yfd.bizlearn.com.au`.** Back it up from there (login at `/login/`, "Forgotten your password"), then let both
+the bizlearn hosting and the unused server lapse, unless BizLearn serves anyone besides YFD (owner to confirm). Steps:
+- [ ] Renew the bizlearn.com.au hosting for one month (expired 8 Dec 2026)
 - [ ] Moodle: export users (Site administration → Users → Bulk user actions → Download) and course completion reports;
       back up each course (.mbz)
 - [ ] Optional: a full server snapshot/backup if Crazy Domains offers one
