@@ -10,7 +10,7 @@ const OUT = new URL('../public/', import.meta.url).pathname;
 // exist on the live site today and will be built before cut-over); links to
 // anything else that doesn't exist are a bug. Remove entries as pages are built.
 const PLANNED = new Set([
-  '/individual-tax-services/', '/blog/', '/ebs/',
+  '/blog/', '/ebs/',
   '/whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant/',
   '/what-is-a-bank-reconciliation-and-why-does-your-business-need-it/',
 ]);
@@ -21,7 +21,7 @@ const exists = path => existsSync(join(OUT, path)) || existsSync(join(OUT, path,
 
 test('built pages', () => {
   for (const p of ['index.html', 'bas/index.html', 'bookkeeping-services/index.html',
-    'payroll-management/index.html', 'pricing/index.html', 'contact-us/index.html', 'xero-courses/index.html', 'services-cfo/index.html', 'bookkeeping-for-the-trades/index.html', 'who-we-are/index.html', 'accounts-receivable-payable-services-arap/index.html', '404.html']) {
+    'payroll-management/index.html', 'pricing/index.html', 'contact-us/index.html', 'xero-courses/index.html', 'services-cfo/index.html', 'bookkeeping-for-the-trades/index.html', 'who-we-are/index.html', 'accounts-receivable-payable-services-arap/index.html', 'individual-tax-services/index.html', '404.html']) {
     assert.ok(existsSync(join(OUT, p)), `missing ${p}`);
   }
 });
@@ -56,4 +56,12 @@ test('sitemap lists every indexable page and nothing else', () => {
 
 test('404 page is noindex and out of the sitemap', () => {
   assert.match(readFileSync(join(OUT, '404.html'), 'utf8'), /<meta name="robots" content="noindex">/);
+});
+
+test('contact form service options match what the server accepts', async () => {
+  const { SERVICES } = await import('../lib/enquiry.mjs');
+  const html = readFileSync(join(OUT, 'contact-us/index.html'), 'utf8');
+  const select = html.match(/<select id="service"[\s\S]*?<\/select>/)[0];
+  const options = [...select.matchAll(/<option>([^<]+)<\/option>/g)].map(m => m[1].replace(/&amp;/g, '&'));
+  assert.deepEqual(options, SERVICES);
 });

@@ -42,6 +42,7 @@ on Vercel. The live WordPress site stays untouched until cut-over.
 | Enquiries go to **HubSpot** (via `/api/enquiry/`) | 8 Dec 2026 |
 | **No location pages.** "Brisbane-based, working with businesses Australia-wide." All four location URLs 301 to `/bookkeeping-services/` (22 clicks in 16 months between them). One address only: **Level 27, Santos Place, 32 Turbot Street, Brisbane City QLD 4000** | 8 Dec 2026 |
 | "Xero Training" is in the main menu → `/xero-courses/` | 8 Dec 2026 |
+| AR/AP page kept (earns clicks). Tax reworked as a bundle: "one place for all your needs", returns prepared by **our tax agent partners** (not named; the partner's Tax Agent 26046815 / ABN 91 615 420 338 are not shown) | 8 Dec 2026 |
 | Stock photos: web-sized copies of the purchased iStock library live in the repo (`media-library/`, not published); only images a page uses are copied into `src/assets/img/` | 8 Dec 2026 |
 
 ## Business facts (use exactly these)
@@ -149,7 +150,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 | `/bookkeeping-for-the-trades/` | Trades & Construction niche: progress claims, TPAR, award payroll, Direct Costs, SiteMargin | **Built** (no trades photo yet) |
 | new, URL TBD | Tech & cybersecurity startups niche | To build (client names need consent) |
 | `/accounts-receivable-payable-services-arap/` | AR/AP: explains "what is ARAP" (the searches it gets) then sells the service. 45 clicks, 4th-best page | **Built** |
-| `/individual-tax-services/` | Tax returns (absorbs small-business tax + income tax returns) | To build (provisional) |
+| `/individual-tax-services/` | "Tax returns, bundled with your books": company, trust, sole trader and individual returns via YFD's registered tax agent partners; YFD is the one point of contact. Absorbs small-business tax + income tax returns | **Built** |
 | `/xero-courses/` | Full course page: 3 courses, dual and Master Class packages, FAQ | **Built** (enrol links pending) |
 | `/blog/` + evergreen articles | Same slugs as today (list in brief §3) | To migrate |
 | `/ebs/` | Campaign page, `noindex` | To build |
@@ -177,7 +178,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
    prices shown to consumers to include GST, so the site shows them without "+ GST".
 2. Course checkout (deferred by the owner): needs the Rise web exports and three Stripe Payment Links. Not before asked.
 3. Trades/construction photos: none in the iStock set. Check the 10 unprocessed originals, or source new ones.
-4. `/individual-tax-services/` as the single tax page, and mentorship folded into CFO: confirm.
+4. Mentorship folded into CFO: confirm. Should the tax partner be named on the tax page?
 5. OK to name Plerion / Circumvent / Damn Secure on the startups page?
 6. Is the free Business Financial Performance Review (from the old home page, now on `/services-cfo/`) still offered?
    Testimonials beyond the three Google reviews; any client stories.
