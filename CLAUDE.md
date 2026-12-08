@@ -59,6 +59,8 @@ on Vercel. The live WordPress site stays untouched until cut-over.
   Andre De Belen and Joshy Manzano (roles and bios still needed; the old site copied Joel's bio onto Andre); Kim
   (part-time admin & Xero trainer, Certified Xero Advisor). Mary Ann has left. The owner wants the team to look
   stronger: do that with real experience, credentials and photos, never invented people or stock models.
+  Team photos: put square photos in `src/assets/img/team/<first-last>.jpg` (~400px) and replace the initials inside
+  `<div class="avatar">` on `/who-we-are/` with `<img src="..." alt="Name">`. The owner will send photos.
 - Xero courses (from the old WooCommerce shop): Standard, Advanced, Payroll $199 each; Dual Certificate (any two) $300;
   Master Class (all three) $499. Self-paced, lifetime access, YFD certificate (not Xero's own certification).
   "Enrol" buttons go to `/contact-us/?service=xero-training` (preselects the form). Stripe Payment Links later (deferred).
@@ -143,7 +145,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 | `/pricing/` | From $250/month; payroll and CFO quoted | **Built** |
 | `/contact-us/` | HubSpot enquiry form, one address | **Built** |
 | `/services-cfo/` | CFO, management accounting, cash flow, financial statements, mentorship; free Business Financial Performance Review offer | **Built** |
-| `/who-we-are/` | About + team | To build |
+| `/who-we-are/` | Story, credentials, team of six with initials (photos to come) | **Built** (Andre/Joshy bios needed) |
 | `/bookkeeping-for-the-trades/` | Trades & Construction niche: progress claims, TPAR, award payroll, Direct Costs, SiteMargin | **Built** (no trades photo yet) |
 | new, URL TBD | Tech & cybersecurity startups niche | To build (client names need consent) |
 | `/accounts-receivable-payable-services-arap/` | AR/AP (45 clicks) | To build |

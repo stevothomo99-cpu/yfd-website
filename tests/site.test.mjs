@@ -10,7 +10,7 @@ const OUT = new URL('../public/', import.meta.url).pathname;
 // exist on the live site today and will be built before cut-over); links to
 // anything else that doesn't exist are a bug. Remove entries as pages are built.
 const PLANNED = new Set([
-  '/who-we-are/', '/accounts-receivable-payable-services-arap/',
+  '/accounts-receivable-payable-services-arap/',
   '/individual-tax-services/', '/blog/', '/ebs/',
   '/whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant/',
   '/what-is-a-bank-reconciliation-and-why-does-your-business-need-it/',
@@ -22,7 +22,7 @@ const exists = path => existsSync(join(OUT, path)) || existsSync(join(OUT, path,
 
 test('built pages', () => {
   for (const p of ['index.html', 'bas/index.html', 'bookkeeping-services/index.html',
-    'payroll-management/index.html', 'pricing/index.html', 'contact-us/index.html', 'xero-courses/index.html', 'services-cfo/index.html', 'bookkeeping-for-the-trades/index.html', '404.html']) {
+    'payroll-management/index.html', 'pricing/index.html', 'contact-us/index.html', 'xero-courses/index.html', 'services-cfo/index.html', 'bookkeeping-for-the-trades/index.html', 'who-we-are/index.html', '404.html']) {
     assert.ok(existsSync(join(OUT, p)), `missing ${p}`);
   }
 });
