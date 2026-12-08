@@ -229,6 +229,19 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
     whether YFD is a registered CA/CPA practice, and the Google reviews link.
 11. If YFD has a Google Business Profile at an unstaffed address, switch it to a service-area business.
 
+## Moodle server (deadline ~8 Jan 2027)
+
+The Crazy Domains "Standard Linux Server" (self-managed AlmaLinux 9, no control panel; Crazy Domains server ID 23563711)
+almost certainly hosts the Moodle LMS that WordPress's Edwiser Bridge connects to (the website itself is hosted elsewhere
+and stayed up). It expired 8 Dec 2026; the owner renewed it for ONE month to back it up properly. Before ~8 Jan 2027:
+- [ ] Confirm it is Moodle (owner's browser has a "Moodle" bookmark; WordPress → Edwiser Bridge → Settings → Connection
+      shows the Moodle URL) and that nothing else (email, another site) runs on it
+- [ ] Moodle: export users (Site administration → Users → Bulk user actions → Download) and course completion reports;
+      back up each course (.mbz)
+- [ ] Optional: a full server snapshot/backup if Crazy Domains offers one
+- [ ] Store all exports in SharePoint (Marketing → 2027 YFD Rebuild), then let the server lapse (auto-renew is OFF)
+Course content itself is in Articulate Rise; buyers are also in WordPress → WooCommerce → Customers/Orders.
+
 ## Cut-over checklist (brief §10)
 
 - [ ] Every KEEP page built (table above), so no KEEP URL 404s
