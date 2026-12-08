@@ -148,7 +148,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 | `/who-we-are/` | Story, credentials, team of six with initials (photos to come) | **Built** (Andre/Joshy bios needed) |
 | `/bookkeeping-for-the-trades/` | Trades & Construction niche: progress claims, TPAR, award payroll, Direct Costs, SiteMargin | **Built** (no trades photo yet) |
 | new, URL TBD | Tech & cybersecurity startups niche | To build (client names need consent) |
-| `/accounts-receivable-payable-services-arap/` | AR/AP (45 clicks) | To build |
+| `/accounts-receivable-payable-services-arap/` | AR/AP: explains "what is ARAP" (the searches it gets) then sells the service. 45 clicks, 4th-best page | **Built** |
 | `/individual-tax-services/` | Tax returns (absorbs small-business tax + income tax returns) | To build (provisional) |
 | `/xero-courses/` | Full course page: 3 courses, dual and Master Class packages, FAQ | **Built** (enrol links pending) |
 | `/blog/` + evergreen articles | Same slugs as today (list in brief §3) | To migrate |

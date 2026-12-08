@@ -87,7 +87,7 @@ description: Book a free, confidential chat with Your Finance Dept about bookkee
   var started = Date.now();
 
   // /contact-us/?service=xero-training preselects the service (used by the course page's Enrol buttons).
-  var PRESET = { 'xero-training': 'Xero training', 'payroll': 'Payroll', 'cfo': 'CFO & cash flow', 'bookkeeping': 'Bookkeeping & BAS' };
+  var PRESET = { 'xero-training': 'Xero training', 'payroll': 'Payroll', 'cfo': 'CFO & cash flow', 'bookkeeping': 'Bookkeeping & BAS', 'arap': 'Accounts receivable & payable' };
   var wanted = PRESET[new URLSearchParams(location.search).get('service')];
   if (wanted) form.service.value = wanted;
   var FALLBACK = 'Sorry, your message couldn’t be sent. Please call (07) 3707 3200 or email helpme@yourfinancedept.com.au.';
