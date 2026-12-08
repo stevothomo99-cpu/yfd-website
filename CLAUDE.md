@@ -119,6 +119,12 @@ tests/               redirect map, built-site checks, enquiry handler (npm test)
 
 ## Images
 
+**SiteMargin branding:** `src/assets/img/sitemargin/mark.svg` (navy/teal, for light backgrounds) and `mark-on-dark.svg`
+(white/teal), copied from SiteMargin's own logo (repo `profitlens`, `CLAUDE_DESIGN.md`). Wordmark is HTML text: **Site**
+navy `#0F2B46` + **Margin** teal `#0FA293` (on dark: white + `#14C2AE`), via the `.sm-logo` class. SiteMargin sections
+use SiteMargin's teal for their button (`.btn-sm`), so the product keeps its own identity inside the YFD site. The
+"Job margins" panel is labelled "Example data": keep it that way unless it's replaced with a real (anonymised) screenshot.
+
 `media-library/catalogue.md` describes every photo with a fit rating. Findings: **no photo shows construction or trades
 work**, none shows Xero, about a third look dated; a few show prominent faces (never caption as staff). Best picks:
 538324564 (grey suit, sky-blue tie: CFO), 1277045496 (calculator on an ATO form: tax/BAS), 1093925980 (training class:

@@ -247,3 +247,29 @@ p { margin: 0 0 1em; }
 .stats strong { display: block; font-size: 1.15rem; color: var(--charcoal); margin-bottom: 4px; }
 .stats span { color: var(--muted); font-size: .92rem; }
 .prose .eyebrow + h2 { margin-top: 0; }
+
+/* SiteMargin branding (its own colours: navy #0F2B46, teal #0FA293) */
+.sm-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -.01em; line-height: 1; }
+.sm-logo img { width: 40px; height: 40px; }
+.sm-logo .site { color: #0F2B46; }
+.sm-logo .margin { color: #0FA293; }
+.sm-logo .tagline { font-weight: 500; font-size: .7em; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+.sm .sm-logo { font-size: 1.7rem; margin-bottom: 18px; }
+.sm .sm-logo .site { color: #fff; }
+.sm .sm-logo .margin { color: #14c2ae; }
+.sm .sm-logo .tagline { color: #aeb6bd; font-size: .5em; border-left: 1px solid rgba(255,255,255,.25); padding-left: 12px; margin-left: 6px; }
+.jobs-head .sm-logo { font-size: 1rem; }
+.jobs-head .sm-logo img { width: 24px; height: 24px; }
+.jobs-head .sm-logo .tagline { font-size: .8rem; }
+.sm .btn-sm { background: #0FA293; color: #fff; }
+.sm .btn-sm:hover { background: #0C8A7D; color: #fff; }
+.sm .jobs .sm-logo { font-size: 1rem; margin-bottom: 0; }
+.sm .jobs .sm-logo .site { color: #0F2B46; }
+.sm .jobs .sm-logo .margin { color: #0FA293; }
+.sm .jobs .sm-logo .tagline { color: var(--muted); font-size: .8rem; border-left: 1px solid var(--line); padding-left: 10px; margin-left: 4px; }
+.jobs-head { align-items: center; }
+@media (max-width: 560px) {
+  .jobs th:nth-child(2), .jobs td:nth-child(2) { display: none; }
+  .jobs th, .jobs td { padding: 10px 12px; }
+  .sm .sm-logo .tagline { display: none; }
+}
