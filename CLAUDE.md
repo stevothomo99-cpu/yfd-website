@@ -165,7 +165,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 
 | URL | Page | Status |
 |---|---|---|
-| `/` | Home: tradie headline, proof bar, 3 services, who we help, how it works, SiteMargin, reviews, FAQ | **Built** |
+| `/` | Home: example "June snapshot" card in the hero (cash, profit, 6-month chart, checklist; labelled Example; hidden under 900px; swap for a real founder/team photo if the owner prefers), tradie headline, proof bar, 3 services, who we help, how it works, SiteMargin, reviews, FAQ | **Built** |
 | `/bookkeeping-services/` | Outsourced bookkeeping (absorbs bank reconciliation and all location pages) | **Built** |
 | `/bas/` | BAS agent services (biggest page: 78k impressions) | **Built** |
 | `/payroll-management/` | Outsourced payroll | **Built** |
