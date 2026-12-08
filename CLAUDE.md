@@ -117,6 +117,19 @@ tests/               redirect map, built-site checks, enquiry handler (npm test)
   *Xero training*, *CFO services*, *bookkeeping services for small business*.
 - Contact-form text that ends up in HubSpot is HTML-escaped (notes render as HTML). Keep it that way.
 
+## Trust badges (planned; waiting on official files from the owner)
+
+Use only official, unaltered files, each within its owner's rules. Put them in `src/assets/img/badges/`.
+- **Xero Gold Partner** badge: from Xero HQ → Partner Program → marketing/badges. Current tier only.
+- **TPB registered agent symbol**: from tpb.gov.au, always shown with BAS Agent No. 26084454.
+- **ICB (Institute of Certified Bookkeepers)**: YFD is a member (owner, 8 Dec 2026). Member logo from the ICB member area.
+- **Xero Certified Advisor**: an individual certification. Show on the holder's team card only (Kim holds it; others TBC).
+- **CA ANZ / CPA Australia**: Phil (CA) and Joel (CPA) as personal designations only. Firm logos only if YFD is a
+  registered CA/CPA practice (unconfirmed, so don't use them).
+- Google 5.0: text stars + link to the Google reviews, never Google's logo as a badge.
+Placement: badge strip under the home hero (replacing/joining the text proof bar), small row in the footer, advisor
+badges on team cards.
+
 ## Images
 
 **SiteMargin branding:** `src/assets/img/sitemargin/mark.svg` (navy/teal, for light backgrounds) and `mark-on-dark.svg`
@@ -199,7 +212,9 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
    the owner may instead ask to copy SiteMargin's. Also create a YFD pipeline.
 8. A reply-time promise for the contact page? (Competitors use one; none stated until the owner gives a number.)
 9. Meta Pixel (179995944182310) and GA4: add at cut-over.
-10. If YFD has a Google Business Profile at an unstaffed address, switch it to a service-area business.
+10. Trust badge files (Xero Gold Partner, TPB symbol, ICB member logo), who holds Xero Advisor certification,
+    whether YFD is a registered CA/CPA practice, and the Google reviews link.
+11. If YFD has a Google Business Profile at an unstaffed address, switch it to a service-area business.
 
 ## Cut-over checklist (brief §10)
 
