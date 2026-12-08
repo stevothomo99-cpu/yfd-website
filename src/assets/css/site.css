@@ -51,11 +51,11 @@ p { margin: 0 0 1em; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
 .logo img { width: 210px; }
 .nav { display: flex; align-items: center; gap: 22px; }
-.nav a { color: var(--grey); text-decoration: none; font-weight: 500; font-size: .95rem; }
+.nav a { color: var(--grey); text-decoration: none; font-weight: 500; font-size: .95rem; white-space: nowrap; }
 .nav a:hover { color: var(--blue-ink); }
 .nav .btn { color: var(--white); padding: 10px 16px; }
 .menu { display: none; }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .nav { display: none; }
   .menu { display: block; position: relative; }
   .menu summary { list-style: none; cursor: pointer; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-weight: 600; color: var(--grey); }
