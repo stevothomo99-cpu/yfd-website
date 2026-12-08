@@ -65,3 +65,15 @@ test('contact form service options match what the server accepts', async () => {
   const options = [...select.matchAll(/<option>([^<]+)<\/option>/g)].map(m => m[1].replace(/&amp;/g, '&'));
   assert.deepEqual(options, SERVICES);
 });
+
+test('titles fit in Google results (<= 60 chars) and descriptions (<= 160)', () => {
+  const decode = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  for (const file of pages) {
+    const html = readFileSync(file, 'utf8');
+    if (html.includes('<meta name="robots" content="noindex">')) continue;
+    const title = decode(html.match(/<title>([^<]*)<\/title>/)[1]);
+    const desc = decode(html.match(/<meta name="description" content="([^"]*)"/)[1]);
+    assert.ok(title.length <= 60, `${file.slice(OUT.length)} title is ${title.length} chars: ${title}`);
+    assert.ok(desc.length <= 160, `${file.slice(OUT.length)} description is ${desc.length} chars`);
+  }
+});

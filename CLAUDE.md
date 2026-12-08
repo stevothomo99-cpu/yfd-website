@@ -115,6 +115,18 @@ tests/               redirect map, built-site checks, enquiry handler (npm test)
   books sorted and the business running smoothly.
 - Use the search terms from brief §5 in titles/H1s: *outsourced bookkeeping*, *BAS agent*, *payroll outsourcing*,
   *Xero training*, *CFO services*, *bookkeeping services for small business*.
+- **Titles ≤ 60 characters, descriptions ≤ 160** (a test enforces it). Pattern: `<Search term> | Your Finance Dept`.
+- **Search terms each page must keep** (from Search Console, SEO review 8 Dec 2026). Use each naturally 1–3 times in a
+  heading, the intro or an FAQ; never stuff:
+  - Bookkeeping: *bookkeeping services for small business*, *outsourced bookkeeping*, *small business bookkeeper*
+  - BAS: *BAS agent services*, *registered BAS agent*, *BAS agent Brisbane*, *BAS accountant*
+  - Payroll: *payroll management services*, *outsourced payroll services*, *payroll outsourcing (Australia)*
+  - CFO: *CFO accounting services*, *cash flow management services*, *virtual CFO*
+  - Xero courses: *Xero training*, *Xero payroll course*, *Xero payroll training*, *Xero training Brisbane*
+  - Trades: *bookkeeping for tradies*, *construction bookkeeping*, *bookkeeper for builders/plumbers/electricians*
+  - AR/AP: *ARAP accounting*. Tax: *small business tax*. Pricing: *outsourced bookkeeping rates*.
+  - Who we are: *outsourced finance department*.
+- Cross-link related services in the body text (payroll ↔ trades ↔ BAS ↔ tax ↔ bookkeeping ↔ CFO ↔ Xero courses).
 - Contact-form text that ends up in HubSpot is HTML-escaped (notes render as HTML). Keep it that way.
 
 ## Trust badges (planned; waiting on official files from the owner)
@@ -229,6 +241,9 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 
 ## History worth knowing
 
+- 8 Dec 2026: SEO pass (fixes 1–3 of the review): titles/descriptions shortened and tested, search terms worked
+  into every service page, cross-links added. Still to do from the review: Course schema, `sameAs`, 1200×630 share
+  image, content additions (BAS due dates, Payday Super, bookkeeper cost), consistent business details off-site.
 - 8 Dec 2026: + GST on all service prices; full-time staff on pricing; full Xero course page; image library added.
 - 8 Dec 2026: home page, redirect map, then BAS/bookkeeping/payroll/pricing/contact pages; build script; HubSpot form;
   location pages dropped; Xero Training menu item.
