@@ -168,3 +168,57 @@ p { margin: 0 0 1em; }
 .site-footer li { margin-bottom: 8px; }
 .site-footer .logo img { width: 200px; margin-bottom: 14px; }
 .legal { border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; padding-top: 20px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .82rem; }
+
+/* ── Inner pages ─────────────────────────────────────────── */
+.page-hero { background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-2) 100%); color: #d4d9de; padding: 64px 0 56px; }
+.page-hero h1 { color: var(--white); max-width: 22ch; }
+.page-hero .lede { font-size: 1.15rem; max-width: 62ch; margin-bottom: 0; }
+.page-hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.page-hero .ctas .btn-primary { background: var(--blue); color: #06222e; }
+.page-hero .ctas .btn-primary:hover { background: #33cbf9; color: #06222e; }
+.from { display: inline-block; margin-top: 18px; background: rgba(0,189,247,.14); color: var(--white); border: 1px solid rgba(0,189,247,.45); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: .95rem; }
+
+.split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 32px; } }
+.prose h2 { margin-top: 1.6em; }
+.prose h2:first-child { margin-top: 0; }
+.prose p, .prose li { color: #3d4246; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: .45em; }
+
+.ticks { list-style: none; padding: 0; margin: 0 0 1.2em; }
+.ticks li { position: relative; padding-left: 30px; margin-bottom: .6em; color: #3d4246; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .3em; width: 18px; height: 18px; border-radius: 50%; background: var(--blue-wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230074a3' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 12px no-repeat; }
+
+.aside { position: sticky; top: 96px; }
+.aside .card { border-top: 4px solid var(--blue); }
+.aside .price { font-size: 2.4rem; font-weight: 700; color: var(--charcoal); line-height: 1; margin: 6px 0 4px; }
+.aside .price small { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.aside .btn { text-align: center; margin-top: 8px; }
+.aside .note { font-size: .88rem; color: var(--muted); margin: 12px 0 0; }
+
+.price-card { text-align: left; }
+.price-card .price { font-size: 2.6rem; font-weight: 700; color: var(--charcoal); line-height: 1; margin: 8px 0 6px; }
+.price-card .price small { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.tag { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue-ink); background: var(--blue-wash); border-radius: 999px; padding: 4px 10px; align-self: flex-start; }
+
+/* Contact form */
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.form .full { grid-column: 1 / -1; }
+@media (max-width: 600px) { .form { grid-template-columns: 1fr; } }
+.form label { display: block; font-weight: 600; font-size: .92rem; color: var(--charcoal); margin-bottom: 6px; }
+.form label .opt { font-weight: 400; color: var(--muted); }
+.form input, .form select, .form textarea { width: 100%; font: inherit; font-size: 1rem; padding: 11px 12px; border: 1px solid #c9d0d6; border-radius: 8px; background: var(--white); color: var(--text); }
+.form textarea { min-height: 130px; resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--blue-ink); box-shadow: 0 0 0 3px rgba(0,116,163,.18); }
+.form button { justify-self: start; cursor: pointer; font: inherit; font-weight: 600; }
+.form button[disabled] { opacity: .6; cursor: wait; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { grid-column: 1 / -1; margin: 0; padding: 14px 16px; border-radius: 8px; display: none; }
+.form-status.ok { display: block; background: #ecfdf3; border: 1px solid #abefc6; color: #085d3a; }
+.form-status.err { display: block; background: #fef3f2; border: 1px solid #fecdca; color: #912018; }
+.privacy { grid-column: 1 / -1; font-size: .85rem; color: var(--muted); margin: 0; }
+
+.offices { display: grid; gap: 18px; }
+.offices h3 { font-size: 1rem; margin-bottom: .2em; }
+.offices p { margin: 0; color: var(--muted); }

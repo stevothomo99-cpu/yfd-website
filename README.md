@@ -7,17 +7,32 @@ Source brief: SharePoint → Marketing → `2027 YFD Rebuild/YFD-website-rebuild
 ## Layout
 
 ```
-public/            everything Vercel serves (outputDirectory)
-  index.html       home
-  404.html         noindex, links to the main pages
-  assets/css/site.css
-  assets/img/      logo.png, logo-footer.png (white), favicon.png
-  robots.txt, sitemap.xml
-vercel.json        trailing slashes, www → apex, every 301, security headers
-tests/             redirect map checked with Vercel's own route compiler
+src/pages/           one file per page: <slug>/index.html = /<slug>/ (inside of <main> + a meta block)
+src/layout.html      shared <head>, header and footer
+src/assets/          css, logo, favicon
+src/jsonld-org.html  structured data for the home page
+scripts/build.mjs    stitches pages into the layout -> public/ (+ sitemap.xml, robots.txt). No dependencies.
+api/enquiry.mjs      contact form -> HubSpot (Vercel function)
+lib/enquiry.mjs      validation + HubSpot payloads (pure, tested)
+vercel.json          build, trailing slashes, www -> apex, every 301, security headers
+tests/               redirects, built-site checks (links, titles, sitemap), enquiry handler
 ```
 
-No build step, no framework. `npm test` runs the redirect tests (`npm install` first).
+`public/` is build output and is not committed. `npm install && npm test` builds and runs every check.
+To add a page: create `src/pages/<slug>/index.html` with the meta block (see `scripts/build.mjs`), and
+remove the slug from `PLANNED` in `tests/site.test.mjs`.
+
+## Contact form -> HubSpot
+
+`/api/enquiry/` creates (or reuses) the HubSpot contact, adds the message as a note, and opens a deal if a
+pipeline is configured. Set these in Vercel -> Project -> Settings -> Environment Variables:
+
+| Variable | |
+|---|---|
+| `HUBSPOT_TOKEN` | Required. Private app token with `crm.objects.contacts.write` and `crm.objects.deals.write` |
+| `HUBSPOT_YFD_PIPELINE_ID`, `HUBSPOT_YFD_STAGE_ID` | Optional. Pipeline and entry stage for website enquiries. Without them, enquiries arrive as contact + note only |
+
+Without `HUBSPOT_TOKEN` the form shows "please call or email" instead of failing silently.
 
 ## Rules that are easy to get wrong
 
@@ -36,13 +51,13 @@ No build step, no framework. `npm test` runs the redirect tests (`npm install` f
 | URL | Page | Status |
 |---|---|---|
 | `/` | Home: tradie headline, proof bar, 3 services, who we help, how it works, SiteMargin, reviews, FAQ | **Built** |
-| `/bookkeeping-services/` | Outsourced bookkeeping (absorbs bank reconciliation) | To build |
-| `/bas/` | BAS agent services (biggest page: 78k impressions) | To build |
-| `/payroll-management/` | Payroll / outsourced payroll | To build |
+| `/bookkeeping-services/` | Outsourced bookkeeping (absorbs bank reconciliation) | **Built** |
+| `/bas/` | BAS agent services (biggest page: 78k impressions) | **Built** |
+| `/payroll-management/` | Payroll / outsourced payroll | **Built** |
 | `/services-cfo/` | CFO, management accounting, cash flow, financial statements, mentorship | To build |
-| `/pricing/` | "From $X/month", fixed fee | To build (needs Q1) |
+| `/pricing/` | From $250/month, fixed fee | **Built** |
 | `/who-we-are/` | About + team | To build |
-| `/contact-us/` | Contact + enquiry form | To build (needs Q7) |
+| `/contact-us/` | Contact + HubSpot enquiry form | **Built** |
 | `/bookkeeping-for-the-trades/` | Trades & Construction niche | To build |
 | new | Tech & cybersecurity startups niche | To build (needs Q5; URL TBD) |
 | `/accounting-brisbane/`, `/accounting-sunshine-coast/` | Location pages with real local content | To build |
@@ -73,13 +88,13 @@ Every KEEP URL above is checked by `tests/redirects.test.mjs` to make sure it is
 
 ## Open questions (brief §8)
 
-1. Starting price for `/pricing/` and service pages
+1. ~~Starting price~~ — from $250/month
 2. Gold Coast / Sydney: keep or redirect (currently redirected)
 3. `/financial-mentorship/` and `/individual-tax-services/`: separate pages? (currently: mentorship folded into CFO; tax kept as the one tax page)
 4. Thinkific confirmed?
 5. OK to name Plerion / Circumvent / Damn Secure?
 6. Reviews/testimonials: home uses 3 of the Google reviews shown on the current site
-7. Enquiry destination: HubSpot form?
+7. ~~Enquiry destination~~ — HubSpot (no YFD pipeline exists yet; see "Contact form")
 8. Meta Pixel + GA4: not added yet; add at cut-over
 
 ## Cut-over checklist

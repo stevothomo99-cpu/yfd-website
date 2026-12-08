@@ -1,0 +1,123 @@
+<!--meta
+title: Contact Us | Book a Free Chat | Your Finance Dept
+description: Book a free, confidential chat with Your Finance Dept about bookkeeping, BAS, payroll or CFO support. Call (07) 3707 3200 or send us a message.
+-->
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Book a free chat</h1>
+      <p class="lede">Tell us a little about your business and what you need. We'll come back to you to set up a time &mdash; no obligation, no jargon.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <form class="form" id="enquiry" novalidate>
+          <div>
+            <label for="firstname">First name</label>
+            <input id="firstname" name="firstname" autocomplete="given-name" required>
+          </div>
+          <div>
+            <label for="lastname">Last name <span class="opt">(optional)</span></label>
+            <input id="lastname" name="lastname" autocomplete="family-name">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="phone">Phone <span class="opt">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div>
+            <label for="company">Business name <span class="opt">(optional)</span></label>
+            <input id="company" name="company" autocomplete="organization">
+          </div>
+          <div>
+            <label for="service">What can we help with?</label>
+            <select id="service" name="service">
+              <option value="">Choose one</option>
+              <option>Bookkeeping &amp; BAS</option>
+              <option>Payroll</option>
+              <option>CFO &amp; cash flow</option>
+              <option>Accounts receivable &amp; payable</option>
+              <option>Xero training</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" required placeholder="E.g. We're a building company with 8 staff on Xero, and we're behind on our BAS."></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="privacy">We'll only use your details to reply to your enquiry.</p>
+        </form>
+      </div>
+
+      <aside class="aside">
+        <div class="card">
+          <h3>Prefer to talk?</h3>
+          <p><a href="tel:+61737073200"><strong>(07) 3707 3200</strong></a><br><a href="mailto:helpme@yourfinancedept.com.au">helpme@yourfinancedept.com.au</a></p>
+          <div class="offices">
+            <div>
+              <h3>Brisbane (main office)</h3>
+              <p>Level 27, Santos Place<br>32 Turbot Street, Brisbane City QLD 4000</p>
+            </div>
+            <div>
+              <h3>Sunshine Coast</h3>
+              <p>Regatta 1 Business Centre<br>2 Innovation Parkway, Birtinya QLD 4575</p>
+            </div>
+            <div>
+              <h3>Sydney</h3>
+              <p>55 Pyrmont Bridge Road<br>Pyrmont NSW 2009</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+<script>
+(function () {
+  var form = document.getElementById('enquiry');
+  var status = document.getElementById('form-status');
+  var button = form.querySelector('button');
+  var started = Date.now();
+  var FALLBACK = 'Sorry, your message couldn’t be sent. Please call (07) 3707 3200 or email helpme@yourfinancedept.com.au.';
+
+  function show(kind, text) { status.className = 'form-status ' + kind; status.textContent = text; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    data.started = started;
+    if (!data.firstname || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '') || !data.message) {
+      show('err', 'Please add your first name, a valid email address and a short message.');
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    fetch('/api/enquiry/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, body: b }; }); })
+      .then(function (r) {
+        if (r.ok) {
+          form.reset();
+          show('ok', 'Thanks — we’ve got your message and will be in touch shortly.');
+          button.textContent = 'Sent';
+          return;
+        }
+        var fields = r.body && r.body.fields;
+        show('err', fields ? Object.keys(fields).map(function (k) { return fields[k]; }).join(' ') : FALLBACK);
+        button.disabled = false; button.textContent = 'Send message';
+      })
+      .catch(function () { show('err', FALLBACK); button.disabled = false; button.textContent = 'Send message'; });
+  });
+})();
+</script>

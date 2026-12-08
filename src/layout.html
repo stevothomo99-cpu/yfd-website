@@ -3,12 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Your Finance Dept</title>
-<meta name="robots" content="noindex">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{canonical_tag}}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://yourfinancedept.com.au/assets/img/logo.png">
 <meta name="theme-color" content="#2f3337">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="/assets/css/site.css">
-</head>
+{{head_extra}}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -40,14 +46,7 @@
 </header>
 
 <main id="main">
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">404</p>
-      <h1>We couldn't find that page</h1>
-      <p>We've rebuilt our website, so some old pages have moved. Try one of these, or get in touch.</p>
-      <p class="also"><a href="/">Home</a> · <a href="/bookkeeping-services/">Bookkeeping</a> · <a href="/bas/">BAS</a> · <a href="/payroll-management/">Payroll</a> · <a href="/services-cfo/">CFO</a> · <a href="/xero-courses/">Xero training</a> · <a href="/contact-us/">Contact</a></p>
-    </div>
-  </section>
+{{content}}
 </main>
 
 <footer class="site-footer">
