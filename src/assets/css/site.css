@@ -246,3 +246,4 @@ p { margin: 0 0 1em; }
 .stats li { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
 .stats strong { display: block; font-size: 1.15rem; color: var(--charcoal); margin-bottom: 4px; }
 .stats span { color: var(--muted); font-size: .92rem; }
+.prose .eyebrow + h2 { margin-top: 0; }

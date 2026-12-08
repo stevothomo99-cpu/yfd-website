@@ -60,6 +60,10 @@ on Vercel. The live WordPress site stays untouched until cut-over.
   Andre De Belen and Joshy Manzano (roles and bios still needed; the old site copied Joel's bio onto Andre); Kim
   (part-time admin & Xero trainer, Certified Xero Advisor). Mary Ann has left. The owner wants the team to look
   stronger: do that with real experience, credentials and photos, never invented people or stock models.
+  **Offshore team, stated openly (owner's wording, 8 Dec 2026):** part of the bookkeeping team works from overseas;
+  they have only ever worked on Australian clients and have been with/trained by YFD for an average of 5 years; work
+  is led from Brisbane. On `/who-we-are/#where-we-work` and the home + bookkeeping FAQs. The 5-year average is the
+  CORE team only: never apply it to the newly recruited full-time staff sold on `/pricing/`.
   Team photos: put square photos in `src/assets/img/team/<first-last>.jpg` (~400px) and replace the initials inside
   `<div class="avatar">` on `/who-we-are/` with `<img src="..." alt="Name">`. The owner will send photos.
 - Xero courses (from the old WooCommerce shop): Standard, Advanced, Payroll $199 each; Dual Certificate (any two) $300;
