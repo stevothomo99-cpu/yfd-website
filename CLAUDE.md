@@ -1,0 +1,183 @@
+# Your Finance Dept website: context for AI agents
+
+Read this first. It is the hand-over document for anyone (person or AI agent) picking up this site.
+**Keep it current:** every change to the site's structure, URLs, decisions, accounts or open questions
+gets an update here in the same commit. Last updated 8 Dec 2026.
+
+## What this is
+
+The rebuild of **yourfinancedept.com.au** (Your Finance Department Pty Ltd, "YFD"): outsourced bookkeeping,
+BAS agent, payroll and CFO services, Xero Gold Partner. Owner: Steve Thomas (founder, CFO). It replaces a
+WordPress/Elementor/WooCommerce/Moodle site (~53 pages, 240 URLs known to Google) with a small static site
+on Vercel. The live WordPress site stays untouched until cut-over.
+
+- **Brief (source of truth for the plan):** SharePoint, Marketing site → `2027 YFD Rebuild/YFD-website-rebuild-findings.md`.
+  Search Console data, the URL map (§3–4), search terms (§5), competitors (§6), structure (§7), open questions (§8),
+  cut-over checklist (§10). Read it before changing the URL plan.
+- **Repo:** `stevothomo99-cpu/yfd-website` (private). Work happens on `claude/...` branches.
+- **Vercel:** team "Steve Thomas' projects" (`team_Cb9BIFM4iY37LI1RkNwyy0xU`), project **`yfd-website-d67g`**
+  (`prj_ycmpYj6kduZjSkbOHaDIXCDpF505`), linked to the repo. Preview: https://yfd-website-d67g.vercel.app
+  (Vercel login required). An empty, unlinked project called `yfd-website` also exists by accident and can be deleted.
+- **Sister sites, kept separate on purpose:**
+  - **SiteMargin** (sitemargin.com.au / app.sitemargin.com.au, repo `stevothomo99-cpu/profitlens`): YFD's own
+    job-profit/WIP tool for construction. YFD links to it as its edge for builders; SiteMargin's footer credits YFD.
+    Separate so either can be sold on its own.
+  - **Beyond the Cloud Bookkeeping**: an older site for a business YFD bought ~10 years ago. It still brings in
+    Sunshine Coast leads. Leave it alone; YFD deliberately does NOT target Sunshine Coast searches, so it doesn't
+    compete with it.
+
+## Decisions made (don't re-open without the owner)
+
+| Decision | Date |
+|---|---|
+| Static HTML/CSS on Vercel, drop WordPress | brief |
+| Keep URLs that earn traffic; 301 everything else that changes (brief §3–4) | brief |
+| 5–6 core service pages instead of ~53 | brief |
+| Niche pages: Trades & Construction first, then Tech/cybersecurity startups | brief |
+| Campaign pages (e.g. `/ebs/`) are `noindex` | brief |
+| Pricing shown as **from $250/month** (bookkeeping + BAS, fixed monthly fee) | 8 Dec 2026 |
+| Enquiries go to **HubSpot** (via `/api/enquiry/`) | 8 Dec 2026 |
+| **No location pages.** "Brisbane-based, working with businesses Australia-wide." All four location URLs 301 to `/bookkeeping-services/` (22 clicks in 16 months between them). One address only: **Level 27, Santos Place, 32 Turbot Street, Brisbane City QLD 4000** | 8 Dec 2026 |
+| "Xero Training" is in the main menu → `/xero-courses/` | 8 Dec 2026 |
+| Stock photos: web-sized copies of the purchased iStock library live in the repo (`media-library/`, not published); only images a page uses are copied into `src/assets/img/` | 8 Dec 2026 |
+
+## Business facts (use exactly these)
+
+- Legal name: Your Finance Department Pty Ltd. Brand: "Your Finance Dept". Tagline (logo): "Adding Value | Supporting Growth".
+- **ABN 95 129 679 205** (correct one; the old site also shows ABN 91 615 420 338 next to Tax Agent 26046815, which
+  belongs to a separate tax entity and is not used on this site unless the owner says so).
+- **Registered BAS Agent 26084454.** Xero Gold Partner.
+- Phone **(07) 3707 3200**, email **helpme@yourfinancedept.com.au** (the old site's footer has a typo, `yourfinacedept`).
+- Address: Level 27, Santos Place (above). The old site also lists Eagle Farm, Sunshine Coast (Birtinya) and Sydney
+  (Pyrmont) offices: not used, by decision.
+- Team (from the old "Who we are" page): Steve Thomas (Founder, CFO/Trainer, 15+ years CFO, often PE-backed growth
+  businesses), Phil Quinn (CFO, Chartered Accountant, 20+ years CFO/CEO), Joel and Andre (management accountants/
+  bookkeepers, CPA), Kim (bookkeeper/trainer, Certified Xero Advisor), Mary Ann (practice admin). Confirm before publishing.
+- Reviews: 5.0 on Google. The home page quotes three public Google reviews (Jon Harry, Marlene Curreen, Ben Price).
+- **Never present stock-photo models as YFD staff or clients.** Don't name clients (Plerion, Circumvent, Damn Secure)
+  until the owner confirms they've agreed.
+
+## How the site is built
+
+```
+src/pages/           one file per page: <slug>/index.html is served at /<slug>/ (inside of <main> + a meta block)
+src/layout.html      shared <head>, header, menus and footer
+src/assets/          css, logo, favicon, images the pages use
+src/jsonld-org.html  structured data (AccountingService) for the home page
+scripts/build.mjs    stitches pages into the layout -> public/, writes sitemap.xml + robots.txt. No dependencies.
+api/enquiry.mjs      Vercel function: contact form -> HubSpot
+lib/enquiry.mjs      validation + HubSpot payloads (pure, tested)
+media-library/       web-sized stock photos + catalogue.md. NOT published; copy what you use into src/assets/img/
+vercel.json          build command, trailing slashes, www -> apex, every 301, security headers
+tests/               redirect map, built-site checks, enquiry handler (npm test)
+```
+
+- `public/` is build output, not committed. `npm install && npm test` builds and runs all checks (130+). Keep them passing.
+- **Page meta block** at the top of each page: `title`, `description` (both required), optional `noindex: true`,
+  optional `jsonld: org`. See the comment at the top of `scripts/build.mjs`.
+- **To add a page:** create `src/pages/<slug>/index.html`, remove the slug from `PLANNED` in `tests/site.test.mjs`,
+  update the structure table below. The sitemap updates itself.
+- Styles: one file, `src/assets/css/site.css`, CSS variables at the top. Reuse the existing patterns
+  (`.page-hero`, `.split` + `.aside`, `.ticks`, `.card`, `.faq details`, `.cta-band`) rather than inventing new ones.
+- No JavaScript framework. The only script is the contact form's, inline on `/contact-us/`.
+
+## Rules that are easy to get wrong
+
+- **Trailing slashes everywhere** (`"trailingSlash": true`): it matches the URLs Google has indexed. Internal links
+  must end in `/` (a test enforces it).
+- **Every redirect `source` for a single page ends in `{/}?`.** Vercel adds the trailing slash *before* it checks
+  redirects and matches sources strictly, so `"/old-page"` never matches and the old URL 404s. Wildcards use a regex
+  (`/product/(.*)`). Found by testing; `tests/redirects.test.mjs` uses Vercel's own route compiler and fails if it regresses.
+- Redirects use `"statusCode": 301`, not `"permanent": true` (that sends 308).
+- Every KEEP URL must never be redirected (tested). Before cut-over, every KEEP URL must also exist as a page.
+- `sitemap.xml` lists only built, indexable pages (generated; tested).
+- Brand colours from the logo: blue `#00BDF7`, grey `#4F4F4F`. `#00BDF7` is too light for text on white, so links and
+  buttons use `--blue-ink` `#0074A3`; bright blue is for accents and dark backgrounds.
+- Don't invent business policies, guarantees, response times or prices. Ask the owner. (Examples removed during the
+  build: "no lock-in", "reply within one business day", "payroll priced per employee", "no set-up fee".)
+- Use the search terms from brief §5 in titles/H1s: *outsourced bookkeeping*, *BAS agent*, *payroll outsourcing*,
+  *Xero training*, *CFO services*, *bookkeeping services for small business*.
+- Contact-form text that ends up in HubSpot is HTML-escaped (notes render as HTML). Keep it that way.
+
+## Contact form -> HubSpot
+
+`/api/enquiry/` creates or reuses the contact (never overwrites an existing one), adds the message as a note, and
+opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fill time instead of a captcha.
+
+- HubSpot account: "Your Finance Department", portal **443338489** (UI `app-ap1.hubspot.com`). Shared with SiteMargin.
+- Deal pipelines today: `default` "FocablyED" (not YFD's), and **"SiteMargin & YFD"** (`1998139849`), whose stages
+  are SiteMargin's (Early Access Enquiry, Trial Started...). **There is no YFD sales pipeline yet.** The brief's
+  intended one: Lead/Enquiry → Discovery Call → Proposal Sent → Client Won.
+- Vercel env vars on `yfd-website-d67g`:
+  - `HUBSPOT_TOKEN`: required (private app token, `crm.objects.contacts.write` + `crm.objects.deals.write`).
+    **Not set yet.** Until it is, the form shows "please call or email".
+  - `HUBSPOT_YFD_PIPELINE_ID`, `HUBSPOT_YFD_STAGE_ID`: optional; without them enquiries arrive as contact + note only.
+- The old site used an ActiveCampaign form (`[activecampaign form=8]`).
+
+## Site structure
+
+| URL | Page | Status |
+|---|---|---|
+| `/` | Home: tradie headline, proof bar, 3 services, who we help, how it works, SiteMargin, reviews, FAQ | **Built** |
+| `/bookkeeping-services/` | Outsourced bookkeeping (absorbs bank reconciliation and all location pages) | **Built** |
+| `/bas/` | BAS agent services (biggest page: 78k impressions) | **Built** |
+| `/payroll-management/` | Outsourced payroll | **Built** |
+| `/pricing/` | From $250/month; payroll and CFO quoted | **Built** |
+| `/contact-us/` | HubSpot enquiry form, one address | **Built** |
+| `/services-cfo/` | CFO, management accounting, cash flow, financial statements, mentorship | To build |
+| `/who-we-are/` | About + team | To build |
+| `/bookkeeping-for-the-trades/` | Trades & Construction niche (existing URL) | To build |
+| new, URL TBD | Tech & cybersecurity startups niche | To build (client names need consent) |
+| `/accounts-receivable-payable-services-arap/` | AR/AP (45 clicks) | To build |
+| `/individual-tax-services/` | Tax returns (absorbs small-business tax + income tax returns) | To build (provisional) |
+| `/xero-courses/` | Xero training; links to the course platform (Thinkific planned) | To build |
+| `/blog/` + evergreen articles | Same slugs as today (list in brief §3) | To migrate |
+| `/ebs/` | Campaign page, `noindex` | To build |
+
+## Redirect map (`vercel.json`)
+
+- `www.` → `https://yourfinancedept.com.au` (path kept). At cut-over also set the apex as primary in Vercel → Domains.
+- `/what-we-do/`, `/how-we-help/` → `/` (the live site sends `/what-we-do` to `/how-we-help/`, which 404s).
+- `/bank-reconciliation/` → `/bookkeeping-services/`.
+- Old article slug `/financial-service-roles-…` → `/whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant/`.
+- Financial/income statements, cash flow, management accounting, virtual CFO, financial mentorship, the $50,000
+  mentor-grant post → `/services-cfo/`.
+- Small business tax, income tax returns → `/individual-tax-services/` (provisional).
+- All four location pages → `/bookkeeping-services/` (decided).
+- All course/shop plumbing (`/product/*`, `/courses/*`, `/product-category/*`, `/edwiser-*`, `/shop/`, `/shop-2/`,
+  `/eb-*`, `/my-courses-new/`, `/short-courses/`, `/training-services/`) → `/xero-courses/`. Repoint to Thinkific
+  once the school URL exists.
+- Old Yoast sitemaps → `/sitemap.xml`.
+- Left to 404 on purpose: `/my-account/`, `/user-account*`, `/thank-you-for-purchase/`, `/refund_returns/`,
+  `/blog/page/N/`, `?page_id=` URLs, `/wp-content/*`.
+
+## Open questions for the owner
+
+1. GST: is "from $250/month" inc. or ex. GST? (The site doesn't say yet.)
+2. Full-time outsourced staff ($2,800–$3,500/month, on the old pricing page): still offered? If so, add to `/pricing/`.
+3. `/xero-courses/`: full course page (recommended: big search terms) or a holding page until Thinkific is live?
+   Is Thinkific confirmed (needs a paid plan for SCORM; courses are in Articulate Rise)?
+4. `/individual-tax-services/` as the single tax page, and mentorship folded into CFO: confirm.
+5. OK to name Plerion / Circumvent / Damn Secure on the startups page?
+6. Testimonials beyond the three Google reviews; any client stories.
+7. HubSpot: add `HUBSPOT_TOKEN` (offered to copy it from the SiteMargin Vercel project); create a YFD pipeline.
+8. A reply-time promise for the contact page? (Competitors use one; none stated until the owner gives a number.)
+9. Meta Pixel (179995944182310) and GA4: add at cut-over.
+10. If YFD has a Google Business Profile at an unstaffed address, switch it to a service-area business.
+
+## Cut-over checklist (brief §10)
+
+- [ ] Every KEEP page built (table above), so no KEEP URL 404s
+- [ ] `HUBSPOT_TOKEN` set; test enquiry received
+- [ ] Pixel, GA4
+- [ ] Thinkific live and course redirects repointed, before WordPress/Moodle are switched off; export the Moodle student list first
+- [ ] Add domains in Vercel, apex primary; move DNS off Crazy Domains (Cloudflare suggested)
+- [ ] Submit the new sitemap in Search Console; watch Coverage and Performance for 4–6 weeks
+- [ ] Only then cancel Crazy Domains hosting, WordPress, the Moodle server
+
+## History worth knowing
+
+- 8 Dec 2026: home page, redirect map, then BAS/bookkeeping/payroll/pricing/contact pages; build script; HubSpot form;
+  location pages dropped; Xero Training menu item.
+- The redirect test caught that Vercel's trailing-slash handling runs before redirects (see Rules).
+- The live WordPress site's content was read directly (yourfinancedept.com.au is on the cloud environment's allowed hosts).
