@@ -54,7 +54,7 @@ on Vercel. The live WordPress site stays untouched until cut-over.
 - Phone **(07) 3707 3200**, email **helpme@yourfinancedept.com.au** (the old site's footer has a typo, `yourfinacedept`).
 - Address: Level 27, Santos Place (above). The old site also lists Eagle Farm, Sunshine Coast (Birtinya) and Sydney
   (Pyrmont) offices: not used, by decision.
-- **Team (confirmed by the owner, 8 Dec 2026):** Steve Thomas (Founder, CFO; 15+ years CFO, often PE-backed growth
+- **Team (confirmed by the owner, 8 Dec 2026):** all are Xero Certified Advisors. Steve Thomas (Founder, CFO, CA; 15+ years CFO, often PE-backed growth
   businesses); Phil Quinn (CFO, Chartered Accountant, 20+ years CFO/CEO; operates under the YFD name, happy to be
   listed); Joel Buenviaje (management accountant/bookkeeper; old site: CPA, ~10 years, lead financial modeller);
   Andre De Belen and Joshy Manzano (roles and bios still needed; the old site copied Joel's bio onto Andre); Kim
@@ -123,8 +123,9 @@ Use only official, unaltered files, each within its owner's rules. Put them in `
 - **Xero Gold Partner** badge: from Xero HQ → Partner Program → marketing/badges. Current tier only.
 - **TPB registered agent symbol**: from tpb.gov.au, always shown with BAS Agent No. 26084454.
 - **ICB (Institute of Certified Bookkeepers)**: YFD is a member (owner, 8 Dec 2026). Member logo from the ICB member area.
-- **Xero Certified Advisor**: an individual certification. Show on the holder's team card only (Kim holds it; others TBC).
-- **CA ANZ / CPA Australia**: Phil (CA) and Joel (CPA) as personal designations only. Firm logos only if YFD is a
+- **Xero Certified Advisor**: an individual certification. **Every team member holds it** (owner, 8 Dec 2026); shown as a
+  text chip on each team card until the official badge arrives.
+- **CA ANZ / CPA Australia**: Steve (CA), Phil (CA) and Joel (CPA) as personal designations only. Firm logos only if YFD is a
   registered CA/CPA practice (unconfirmed, so don't use them).
 - Google 5.0: text stars + link to the Google reviews, never Google's logo as a badge.
 Placement: badge strip under the home hero (replacing/joining the text proof bar), small row in the footer, advisor
@@ -212,7 +213,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
    the owner may instead ask to copy SiteMargin's. Also create a YFD pipeline.
 8. A reply-time promise for the contact page? (Competitors use one; none stated until the owner gives a number.)
 9. Meta Pixel (179995944182310) and GA4: add at cut-over.
-10. Trust badge files (Xero Gold Partner, TPB symbol, ICB member logo), who holds Xero Advisor certification,
+10. Trust badge files (Xero Gold Partner, TPB symbol, ICB member logo),
     whether YFD is a registered CA/CPA practice, and the Google reviews link.
 11. If YFD has a Google Business Profile at an unstaffed address, switch it to a service-area business.
 
