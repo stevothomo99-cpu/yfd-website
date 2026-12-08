@@ -35,7 +35,9 @@ on Vercel. The live WordPress site stays untouched until cut-over.
 | 5–6 core service pages instead of ~53 | brief |
 | Niche pages: Trades & Construction first, then Tech/cybersecurity startups | brief |
 | Campaign pages (e.g. `/ebs/`) are `noindex` | brief |
-| Pricing shown as **from $250/month** (bookkeeping + BAS, fixed monthly fee) | 8 Dec 2026 |
+| Pricing shown as **from $250/month + GST** (bookkeeping + BAS, fixed monthly fee). Prices are ex-GST everywhere on the site | 8 Dec 2026 |
+| Full-time outsourced staff still offered: Admin Assistant $2,800, Virtual Assistant $3,000, Experienced Bookkeeper $3,500 per month + GST (38 hrs/week, overseas-based, YFD-supported); on `/pricing/` | 8 Dec 2026 |
+| `/xero-courses/` is a full course page (not a holding page) | 8 Dec 2026 |
 | Enquiries go to **HubSpot** (via `/api/enquiry/`) | 8 Dec 2026 |
 | **No location pages.** "Brisbane-based, working with businesses Australia-wide." All four location URLs 301 to `/bookkeeping-services/` (22 clicks in 16 months between them). One address only: **Level 27, Santos Place, 32 Turbot Street, Brisbane City QLD 4000** | 8 Dec 2026 |
 | "Xero Training" is in the main menu → `/xero-courses/` | 8 Dec 2026 |
@@ -53,6 +55,10 @@ on Vercel. The live WordPress site stays untouched until cut-over.
 - Team (from the old "Who we are" page): Steve Thomas (Founder, CFO/Trainer, 15+ years CFO, often PE-backed growth
   businesses), Phil Quinn (CFO, Chartered Accountant, 20+ years CFO/CEO), Joel and Andre (management accountants/
   bookkeepers, CPA), Kim (bookkeeper/trainer, Certified Xero Advisor), Mary Ann (practice admin). Confirm before publishing.
+- Xero courses (from the old WooCommerce shop): Standard, Advanced, Payroll $199 each; Dual Certificate (any two) $300;
+  Master Class (all three) $499. Self-paced, lifetime access, YFD certificate (not Xero's own certification).
+  "Enrol" buttons currently go to `/contact-us/?service=xero-training` (preselects the form); swap for Thinkific or
+  Stripe Payment Link URLs once they exist.
 - Reviews: 5.0 on Google. The home page quotes three public Google reviews (Jon Harry, Marlene Curreen, Ben Price).
 - **Never present stock-photo models as YFD staff or clients.** Don't name clients (Plerion, Circumvent, Damn Secure)
   until the owner confirms they've agreed.
@@ -67,7 +73,7 @@ src/jsonld-org.html  structured data (AccountingService) for the home page
 scripts/build.mjs    stitches pages into the layout -> public/, writes sitemap.xml + robots.txt. No dependencies.
 api/enquiry.mjs      Vercel function: contact form -> HubSpot
 lib/enquiry.mjs      validation + HubSpot payloads (pure, tested)
-media-library/       web-sized stock photos + catalogue.md. NOT published; copy what you use into src/assets/img/
+media-library/       40 web-sized iStock photos (2000px), catalogue.md, contact sheets. NOT published: copy what you use into src/assets/img/
 vercel.json          build command, trailing slashes, www -> apex, every 301, security headers
 tests/               redirect map, built-site checks, enquiry handler (npm test)
 ```
@@ -98,6 +104,15 @@ tests/               redirect map, built-site checks, enquiry handler (npm test)
 - Use the search terms from brief §5 in titles/H1s: *outsourced bookkeeping*, *BAS agent*, *payroll outsourcing*,
   *Xero training*, *CFO services*, *bookkeeping services for small business*.
 - Contact-form text that ends up in HubSpot is HTML-escaped (notes render as HTML). Keep it that way.
+
+## Images
+
+`media-library/catalogue.md` describes every photo with a fit rating. Findings: **no photo shows construction or trades
+work**, none shows Xero, about a third look dated; a few show prominent faces (never caption as staff). Best picks:
+538324564 (grey suit, sky-blue tie: CFO), 1277045496 (calculator on an ATO form: tax/BAS), 1093925980 (training class:
+Xero courses), 865992446 (phone/email icons: contact), 1281725866, 1140300215, 613251286. 10 originals over 10 MB were not
+processed (listed in the catalogue); originals for all are in SharePoint, Marketing → Pictures → Hi Res Copies.
+iStock licence covers use on the website; keep the repo private and don't publish the whole library.
 
 ## Contact form -> HubSpot
 
@@ -130,7 +145,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 | new, URL TBD | Tech & cybersecurity startups niche | To build (client names need consent) |
 | `/accounts-receivable-payable-services-arap/` | AR/AP (45 clicks) | To build |
 | `/individual-tax-services/` | Tax returns (absorbs small-business tax + income tax returns) | To build (provisional) |
-| `/xero-courses/` | Xero training; links to the course platform (Thinkific planned) | To build |
+| `/xero-courses/` | Full course page: 3 courses, dual and Master Class packages, FAQ | **Built** (enrol links pending) |
 | `/blog/` + evergreen articles | Same slugs as today (list in brief §3) | To migrate |
 | `/ebs/` | Campaign page, `noindex` | To build |
 
@@ -153,14 +168,16 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 
 ## Open questions for the owner
 
-1. GST: is "from $250/month" inc. or ex. GST? (The site doesn't say yet.)
-2. Full-time outsourced staff ($2,800–$3,500/month, on the old pricing page): still offered? If so, add to `/pricing/`.
-3. `/xero-courses/`: full course page (recommended: big search terms) or a holding page until Thinkific is live?
-   Is Thinkific confirmed (needs a paid plan for SCORM; courses are in Articulate Rise)?
+1. Course prices ($199/$300/$499): GST-inclusive? Courses sell to consumers too, and Australian Consumer Law requires
+   prices shown to consumers to include GST, so the site shows them without "+ GST".
+2. Is Thinkific confirmed (needs a paid plan for SCORM; courses are in Articulate Rise)? Or Stripe Payment Links for enrolment?
+3. Trades/construction photos: none in the iStock set. Check the 10 unprocessed originals, or source new ones.
 4. `/individual-tax-services/` as the single tax page, and mentorship folded into CFO: confirm.
 5. OK to name Plerion / Circumvent / Damn Secure on the startups page?
 6. Testimonials beyond the three Google reviews; any client stories.
-7. HubSpot: add `HUBSPOT_TOKEN` (offered to copy it from the SiteMargin Vercel project); create a YFD pipeline.
+7. HubSpot: add `HUBSPOT_TOKEN`. There is ONE HubSpot account (YFD's); SiteMargin's key is a private app inside it.
+   Recommended: a separate private app "YFD Website" (contacts.write + deals.write) so either key can be revoked alone;
+   the owner may instead ask to copy SiteMargin's. Also create a YFD pipeline.
 8. A reply-time promise for the contact page? (Competitors use one; none stated until the owner gives a number.)
 9. Meta Pixel (179995944182310) and GA4: add at cut-over.
 10. If YFD has a Google Business Profile at an unstaffed address, switch it to a service-area business.
@@ -177,6 +194,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 
 ## History worth knowing
 
+- 8 Dec 2026: + GST on all service prices; full-time staff on pricing; full Xero course page; image library added.
 - 8 Dec 2026: home page, redirect map, then BAS/bookkeeping/payroll/pricing/contact pages; build script; HubSpot form;
   location pages dropped; Xero Training menu item.
 - The redirect test caught that Vercel's trailing-slash handling runs before redirects (see Rules).

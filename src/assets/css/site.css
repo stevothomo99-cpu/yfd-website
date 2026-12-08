@@ -222,3 +222,5 @@ p { margin: 0 0 1em; }
 .offices { display: grid; gap: 18px; }
 .offices h3 { font-size: 1rem; margin-bottom: .2em; }
 .offices p { margin: 0; color: var(--muted); }
+.price-card > .btn:last-child, .price-card > .more:last-child { margin-top: auto; }
+.price-card > .btn:last-child { align-self: stretch; text-align: center; }
