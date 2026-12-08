@@ -229,6 +229,16 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
     whether YFD is a registered CA/CPA practice, and the Google reviews link.
 11. If YFD has a Google Business Profile at an unstaffed address, switch it to a service-area business.
 
+## Crazy Domains products (as found 8 Dec 2026)
+
+- **WP Ultimate Classic 2025** (WordPress hosting, active): hosts yourfinancedept.com.au (website IP 122.201.127.230)
+  AND beyondthecloud.net.au, bizlearn.com.au, turbooutsourcing.com.au. **Do NOT cancel at cut-over**: only remove the
+  YFD site from it once the domain points to Vercel. Beyond the Cloud still brings in leads.
+- **Linux Hosting – Premium Classic** (shared hosting): expired 8 Dec 2026, not renewed. Probably the old plan the sites
+  moved off in 2025; owner checking for any domains, email accounts or databases before it's deleted.
+- **Standard Linux Server** (self-managed VPS, `…syd02.dsuser.network`): renewed to 9 Jan 2027; probably Moodle (below).
+- Domain yourfinancedept.com.au registered to 29 Nov 2028. Email is on Microsoft 365, not Crazy Domains (to confirm).
+
 ## Moodle server (deadline ~8 Jan 2027)
 
 The Crazy Domains "Standard Linux Server" (self-managed AlmaLinux 9, no control panel; Crazy Domains server ID 23563711)
