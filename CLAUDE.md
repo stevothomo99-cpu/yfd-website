@@ -251,7 +251,7 @@ Crazy Domains hosting product is needed for Moodle.
 From the owner's hand-over note from the Fiverr developer who moved Moodle (9 Dec 2026). Credentials exist in that note:
 NEVER copy them into this repo:
 - **Moodle hosting: Hostinger** (hPanel → websites → yfd.bizlearn.com.au; path `/domains/yfd.bizlearn.com.au/public_html`).
-  "Access: account shared". Confirm the Hostinger account and billing are in the OWNER's name, not the freelancer's.
+  Plan: Cloud Startup Hosting, created 18 Nov 2025, daily backups on. **Account confirmed in the owner's name** (9 Dec 2026).
 - **Moodle's outgoing email** uses an account on Crazy Domains Linux hosting **ID 19016915** (SMTP server cp-wc38.syd02…,
   port 465). If that's the expired bizlearn hosting, Moodle can't send email (password resets etc.): renew it 1 month.
 - `courses.yourfinancedept.com.au` has an A record → 112.109.82.145 (likely the original Moodle; obsolete). At cut-over,
