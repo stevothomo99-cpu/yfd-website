@@ -235,18 +235,19 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
   AND beyondthecloud.net.au, bizlearn.com.au, turbooutsourcing.com.au. **Do NOT cancel at cut-over**: only remove the
   YFD site from it once the domain points to Vercel. Beyond the Cloud still brings in leads.
 - **Linux Hosting – Premium Classic, primary domain bizlearn.com.au** (cPanel shared hosting, bought 28 Oct 2025):
-  **THIS is where Moodle lives**, at `https://yfd.bizlearn.com.au` (BizLearn-branded Moodle; the owner's "Moodle"
-  bookmark). Expired 8 Dec 2026; owner advised to renew one month to back it up. Has a Backup tab (full cPanel backup).
+  expired 8 Dec 2026. Probably NOT running Moodle any more (see below); confirm its Server Details IP isn't 72.60.72.151,
+  glance at cPanel for old data, then let it lapse. **Keep the bizlearn.com.au DOMAIN**: Moodle's address depends on it.
 - **Standard Linux Server** (self-managed VPS, IP 65.254.93.74, `…syd02.dsuser.network`): renewed by mistake to 9 Jan 2027;
   nothing answers on it (HTTP timeout). A leftover from before Moodle moved. Let it lapse (auto-renew off).
 - Domain yourfinancedept.com.au registered to 29 Nov 2028. Email is on Microsoft 365, not Crazy Domains (to confirm).
 
-## Moodle server (deadline ~8 Jan 2027)
+## Moodle (bizlearn)
 
-**Correction (later 8 Dec 2026): Moodle is NOT on the Linux Server; it's on the bizlearn.com.au hosting,
-`https://yfd.bizlearn.com.au`.** Back it up from there (login at `/login/`, "Forgotten your password"), then let both
-the bizlearn hosting and the unused server lapse, unless BizLearn serves anyone besides YFD (owner to confirm). Steps:
-- [ ] Renew the bizlearn.com.au hosting for one month (expired 8 Dec 2026)
+**Where Moodle actually is (confirmed 9 Dec 2026):** `https://yfd.bizlearn.com.au` (Moodle, Moove theme, set up
+~20 Nov 2025) resolves to **72.60.72.151**, which is NOT Crazy Domains (website 122.201.127.230, old server 65.254.93.74).
+The owner moved Moodle to another provider (possibly Hostinger; check ipinfo.io and Oct–Nov 2025 invoices). Neither
+Crazy Domains hosting product is needed for Moodle. Steps:
+- [ ] Identify Moodle's provider (72.60.72.151) and regain the login there
 - [ ] Moodle: export users (Site administration → Users → Bulk user actions → Download) and course completion reports;
       back up each course (.mbz)
 - [ ] Optional: a full server snapshot/backup if Crazy Domains offers one
