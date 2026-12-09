@@ -133,7 +133,21 @@ tests/               redirect map, built-site checks, enquiry handler (npm test)
 - Cross-link related services in the body text (payroll ↔ trades ↔ BAS ↔ tax ↔ bookkeeping ↔ CFO ↔ Xero courses).
 - Contact-form text that ends up in HubSpot is HTML-escaped (notes render as HTML). Keep it that way.
 
-## Trust badges (planned; waiting on official files from the owner)
+## Trust badges (added 9 Dec 2026)
+
+In `src/assets/img/badges/` (cropped from SharePoint → Marketing → Pictures): **TPB registered BAS agent 26084454**
+(official, from `Pictures/logos/landscape_colour_26084454`), **Xero advisor certified** (official individual-certification
+badge, `Pictures/Xero Gold Award/Xero advisor certified individual badge/Preferred version`; fine site-wide because every
+team member is certified), **ICB** (`Pictures/Trust Icons/YFD2 ICB Logo.png`: the Institute's general crest at low
+resolution; **swap for ICB's official "Member" logo** from the ICB member area). Shown in a band under the home proof bar,
+in every footer, and TPB on the BAS page aside.
+- **Xero Gold Partner: still NO official file.** `Pictures/Xero Gold Award/XeroGold.html` is only a saved link to another
+  firm's site (davisandco.nz): never use it. Download the badge from Xero HQ → Partner Program → marketing/badges.
+- `Pictures/Trust Icons/YFD1 CA Logo.jpg` (CA ANZ) is NOT used: firm logo only if YFD is a registered CA practice.
+- `Pictures/Staff Head Shots` has photos of Joel and Kim (others are former staff: Mary Ann, Meryl, Roni, MB).
+
+### Original plan
+
 
 Use only official, unaltered files, each within its owner's rules. Put them in `src/assets/img/badges/`.
 - **Xero Gold Partner** badge: from Xero HQ → Partner Program → marketing/badges. Current tier only.

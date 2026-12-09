@@ -303,3 +303,16 @@ p { margin: 0 0 1em; }
 .snap-list li.warn::before { content: "!"; background: #fff4e5; color: #b54708; }
 .proof a.proof-link { display: flex; flex-direction: column; text-decoration: none; color: var(--muted); }
 .proof a.proof-link:hover strong { color: var(--blue-ink); }
+
+/* Trust badges (official files only; see CLAUDE.md "Trust badges") */
+.badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 48px; }
+.badges img { height: 52px; width: auto; }
+.badge-band { background: var(--white); border-bottom: 1px solid var(--line); padding: 22px 0; }
+.foot-badges { margin-top: 36px; }
+.foot-badges .badges { justify-content: flex-start; gap: 14px; }
+.foot-badges .badges li { background: var(--white); border-radius: 8px; padding: 8px 12px; }
+.foot-badges .badges img { height: 34px; }
+.aside-badge { height: 60px; width: auto; margin-top: 14px; }
+.aside-badge { align-self: flex-start; height: 64px; }
+.badges img[src*="tpb"] { height: 66px; }
+.foot-badges .badges img[src*="tpb"] { height: 40px; }
