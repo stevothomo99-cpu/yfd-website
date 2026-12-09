@@ -239,22 +239,22 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 
 ## Open questions for the owner
 
-1. Course prices ($199/$300/$499): GST-inclusive? Courses sell to consumers too, and Australian Consumer Law requires
-   prices shown to consumers to include GST, so the site shows them without "+ GST".
-2. Course checkout (deferred by the owner): needs the Rise web exports and three Stripe Payment Links. Not before asked.
-3. Trades/construction photos: none in the iStock set. Check the 10 unprocessed originals, or source new ones.
-4. Mentorship folded into CFO: confirm. Should the tax partner be named on the tax page?
-5. OK to name Plerion / Circumvent / Damn Secure on the startups page?
-6. Is the free Business Financial Performance Review (from the old home page, now on `/services-cfo/`) still offered?
-   Testimonials beyond the three Google reviews; any client stories.
-7. ~~HubSpot~~: done 9 Dec 2026 (token, pipeline and stage set; contact + note verified). There is ONE HubSpot account (YFD's); SiteMargin's key is a private app inside it.
-   Recommended: a separate private app "YFD Website" (contacts.write + deals.write) so either key can be revoked alone;
-   the owner may instead ask to copy SiteMargin's. Also create a YFD pipeline.
-8. A reply-time promise for the contact page? (Competitors use one; none stated until the owner gives a number.)
-10. Meta Pixel (179995944182310) and GA4: add at cut-over.
-10. Trust badge files (Xero Gold Partner, TPB symbol, ICB member logo),
-    whether YFD is a registered CA/CPA practice, and the Google reviews link.
-11. Google Business Profile: done (linked from the site and in sameAs).
+1. Course prices ($199/$300/$499): GST-inclusive? Courses sell to consumers, and Australian Consumer Law requires
+   consumer prices to include GST, so the site shows them without "+ GST".
+2. Course checkout (deferred by the owner): Rise web exports + three Stripe Payment Links. Not before asked.
+3. Trades/construction photos: none in the iStock set (10 originals over 10 MB unchecked).
+4. Mentorship folded into CFO: confirm. Name the tax partner on the tax page?
+5. OK to name Plerion / Circumvent / Damn Secure on a startups page?
+6. Is the free Business Financial Performance Review (now on `/services-cfo/`) still offered? Client stories/testimonials?
+7. A reply-time promise for the contact page? (None stated until the owner gives a number.)
+8. Meta Pixel (179995944182310) and GA4: add at cut-over.
+9. Badges still missing: official **Xero Gold Partner** badge (Xero HQ) and ICB's official **Member** logo. Is YFD a
+   registered CA practice (only then the CA ANZ firm logo)?
+10. Team: photos of Steve, Phil, Andre, Joshy (Joel and Kim exist; add all six together); bios for Andre and Joshy.
+11. `/ebs/` campaign: what is the EBS offer and is it current?
+
+Done: HubSpot (token, pipeline, owner; verified), Google Business Profile + reviews, social links, pricing/GST,
+full-time staff, location pages, team, overseas-team wording, industries, trust badges (TPB, Xero advisor, ICB).
 
 ## Crazy Domains products (as found 8 Dec 2026)
 
@@ -306,18 +306,17 @@ NEVER copy them into this repo:
   remove it or redirect to `/xero-courses/`.
 - WordPress admin includes the freelancer's account (`guillermo@…`): remove after the transfer. Owner advised to change
   the Moodle admin, Edwiser, email-account passwords (all were shared with the freelancer and in a screenshot).
-Steps:
-- [ ] Identify Moodle's provider (72.60.72.151) and regain the login there
-- [ ] Moodle: export users (Site administration → Users → Bulk user actions → Download) and course completion reports;
-      back up each course (.mbz)
-- [ ] Optional: a full snapshot/backup from the new provider
-- [ ] Store all exports in SharePoint (Marketing → 2027 YFD Rebuild), then decide whether to keep paying for Moodle at all
+Steps (owner 9 Dec 2026: "I don't really have any students on it" → retire Moodle):
+- [x] Provider identified: Hostinger, account in the owner's name
+- [ ] Download Hostinger backups (files + database) and the Crazy Domains bizlearn cPanel backup → SharePoint
+- [ ] Turn off Hostinger auto-renew; let both Crazy Domains Linux products lapse (~8–9 Jan 2027)
+- [ ] Change the passwords shared with the freelancer; remove their WordPress admin account
 Course content itself is in Articulate Rise; buyers are also in WordPress → WooCommerce → Customers/Orders.
 
 ## Cut-over checklist (brief §10)
 
 - [ ] Every KEEP page built (table above), so no KEEP URL 404s
-- [ ] `HUBSPOT_TOKEN` set; test enquiry received
+- [x] `HUBSPOT_TOKEN` set; test enquiry received (9 Dec 2026)
 - [ ] Pixel, GA4
 - [ ] Export the Moodle/WooCommerce past-student list before WordPress/Moodle are switched off (course URLs already redirect to `/xero-courses/`)
 - [ ] Add domains in Vercel, apex primary; move DNS off Crazy Domains (Cloudflare suggested)
