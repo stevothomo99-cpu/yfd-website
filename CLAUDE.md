@@ -260,7 +260,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 5. OK to name Plerion / Circumvent / Damn Secure on a startups page?
 6. Is the free Business Financial Performance Review (now on `/services-cfo/`) still offered? Client stories/testimonials?
 7. A reply-time promise for the contact page? (None stated until the owner gives a number.)
-8. Meta Pixel (179995944182310) and GA4: add at cut-over.
+8. ~~Meta Pixel and GA4~~ **Done (9 Dec 2026).** GA4 `G-576359EQD4` (property "Your Finance Department - GA4", the same one the WordPress site used, so history continues) and Meta Pixel `179995944182310`. IDs live in `src/site.json` (`ga4_id`, `meta_pixel_id`); the tag script is in `src/layout.html` and **only runs when the hostname is exactly `yourfinancedept.com.au`**, so preview/vercel.app visits are never counted (if the primary domain ever becomes www, change that check). A successful enquiry fires GA4 `generate_lead` (params `form_source`: contact/ebs, `service`) and Meta `Lead` (in `src/partials/enquiry-form.html`). Mark `generate_lead` as a key event in GA4 (Admin → Events). Privacy policy already names both tools. No consent banner: not required for an Australian business under the Privacy Act; revisit if targeting EU/UK visitors.
 9. Badges still missing: official **Xero Gold Partner** badge (Xero HQ) and ICB's official **Member** logo. Is YFD a
    registered CA practice (only then the CA ANZ firm logo)?
 10. Team: photos of Steve, Phil, Andre, Joshy (Joel and Kim exist; add all six together); bios for Andre and Joshy.
@@ -329,7 +329,7 @@ Course content itself is in Articulate Rise; buyers are also in WordPress → Wo
 
 - [ ] Every KEEP page built (table above), so no KEEP URL 404s
 - [x] `HUBSPOT_TOKEN` set; test enquiry received (9 Dec 2026)
-- [ ] Pixel, GA4
+- [x] Pixel, GA4 (in the code; starts counting once DNS points here)
 - [ ] Export the Moodle/WooCommerce past-student list before WordPress/Moodle are switched off (course URLs already redirect to `/xero-courses/`)
 - [ ] Add domains in Vercel, apex primary; move DNS off Crazy Domains (Cloudflare suggested)
 - [ ] Submit the new sitemap in Search Console; watch Coverage and Performance for 4–6 weeks

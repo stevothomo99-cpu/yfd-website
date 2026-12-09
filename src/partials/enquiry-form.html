@@ -76,6 +76,9 @@
       .then(function (r) {
         if (r.ok) {
           form.reset();
+          // Count the lead in GA4 and Meta (both are no-ops off the live domain).
+          if (window.gtag) gtag('event', 'generate_lead', { form_source: data.source || 'contact', service: data.service });
+          if (window.fbq) fbq('track', 'Lead');
           show('ok', 'Thanks — we’ve got your message and will be in touch shortly.');
           button.textContent = 'Sent';
           return;

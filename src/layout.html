@@ -14,6 +14,25 @@
 <meta name="theme-color" content="#2f3337">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="/assets/css/site.css">
+<script>
+/* Google Analytics 4 + Meta Pixel. Loaded on the live domain only, so preview
+   visits never pollute the numbers. Covered by the privacy policy. */
+(function () {
+  if (location.hostname !== 'yourfinancedept.com.au') return;
+  var ga = document.createElement('script');
+  ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id={{site.ga4_id}}';
+  document.head.appendChild(ga);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', '{{site.ga4_id}}');
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '{{site.meta_pixel_id}}'); fbq('track', 'PageView');
+})();
+</script>
 {{head_extra}}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
