@@ -70,7 +70,10 @@ on Vercel. The live WordPress site stays untouched until cut-over.
   Master Class (all three) $499. About 8–10 hours per course for a beginner (owner, 9 Dec 2026; structured data uses
   10 h, Master Class 30 h). Self-paced, lifetime access, YFD certificate (not Xero's own certification).
   "Enrol" buttons go to `/contact-us/?service=xero-training` (preselects the form). Stripe Payment Links later (deferred).
-- Reviews: 5.0 on Google. The home page quotes three public Google reviews (Jon Harry, Marlene Curreen, Ben Price).
+- Reviews: 5.0 from 17 Google reviews (9 Dec 2026). **The rating, count and Google links live in `src/site.json`**
+  (used as `{{site.key}}` in pages/layout): update the count there as reviews come in. Profile link (read reviews):
+  share.google link; review link (write one): g.page/r/…/review, in the footer as "Leave us a Google review".
+  Google Business Profile is verified, managed by the owner, address/phone match the site. The home page quotes three public Google reviews (Jon Harry, Marlene Curreen, Ben Price).
 - **Never present stock-photo models as YFD staff or clients.** Don't name clients (Plerion, Circumvent, Damn Secure)
   until the owner confirms they've agreed.
 
@@ -236,7 +239,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 10. Meta Pixel (179995944182310) and GA4: add at cut-over.
 10. Trust badge files (Xero Gold Partner, TPB symbol, ICB member logo),
     whether YFD is a registered CA/CPA practice, and the Google reviews link.
-11. If YFD has a Google Business Profile at an unstaffed address, switch it to a service-area business.
+11. Google Business Profile: done (linked from the site and in sameAs).
 
 ## Crazy Domains products (as found 8 Dec 2026)
 

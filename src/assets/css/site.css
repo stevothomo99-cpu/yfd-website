@@ -301,3 +301,5 @@ p { margin: 0 0 1em; }
 .snap-list li::before { position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 700; }
 .snap-list li.ok::before { content: "\2713"; background: #e6f6ec; color: #157f3b; }
 .snap-list li.warn::before { content: "!"; background: #fff4e5; color: #b54708; }
+.proof a.proof-link { display: flex; flex-direction: column; text-decoration: none; color: var(--muted); }
+.proof a.proof-link:hover strong { color: var(--blue-ink); }

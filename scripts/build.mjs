@@ -62,6 +62,13 @@ export function build() {
   cpSync(join(SRC, 'assets'), join(OUT, 'assets'), { recursive: true });
 
   const layout = readFileSync(join(SRC, 'layout.html'), 'utf8');
+  // Site-wide values (e.g. the Google review count) live in src/site.json and can be used
+  // in any page or the layout as {{site.key}}.
+  const site = JSON.parse(readFileSync(join(SRC, 'site.json'), 'utf8'));
+  const fillSite = s => s.replace(/\{\{site\.(\w+)\}\}/g, (m, k) => {
+    if (!(k in site)) throw new Error(`unknown site value ${m}`);
+    return site[k];
+  });
   const pagesDir = join(SRC, 'pages');
   const sitemap = [];
   const built = [];
@@ -77,13 +84,13 @@ export function build() {
     if (noindex) headExtra += '<meta name="robots" content="noindex">\n';
     if (meta.jsonld) headExtra += readFileSync(join(SRC, `jsonld-${meta.jsonld}.html`), 'utf8');
 
-    const html = layout
+    const html = fillSite(layout
       .replaceAll('{{title}}', escapeHtml(meta.title))
       .replaceAll('{{description}}', escapeHtml(meta.description))
       .replaceAll('{{url}}', url)
       .replace('{{canonical_tag}}', path && !noindex ? `<link rel="canonical" href="${url}">` : '')
       .replace('{{head_extra}}', headExtra)
-      .replace('{{content}}', content.trimEnd());
+      .replace('{{content}}', content.trimEnd()));
 
     const left = html.match(/\{\{\w+\}\}/);
     if (left) throw new Error(`${rel}: unfilled placeholder ${left[0]}`);
