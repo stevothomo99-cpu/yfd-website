@@ -249,6 +249,19 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 is sorted. Both should then lapse (keep auto-renew OFF), unless the bizlearn hosting (ID 19016915?) still carries Moodle's
 outgoing email account: in that case move Moodle's email (e.g. to Hostinger email or Microsoft 365 SMTP) first.
 
+## Plan for the other sites on WP Ultimate (owner, 9 Dec 2026)
+
+Goal: get all four sites off "WP Ultimate Classic 2025" WordPress hosting, then cancel it (check its renewal date first).
+1. **yourfinancedept.com.au**: this repo. Launch first.
+2. **beyondthecloud.net.au**: migrate next, as its own static site on Vercel (own repo), same process as YFD: keep
+   every URL that earns traffic, 301 the rest, contact form → HubSpot. It still brings in Sunshine Coast leads, so get
+   its Search Console data before planning the URL map.
+3. **bizlearn.com.au**: retire with Moodle (owner: "I don't really have any students on it"). Back up Hostinger and the
+   Crazy Domains bizlearn cPanel first; then redirect the domain to `yourfinancedept.com.au/xero-courses/` (or let it
+   lapse), turn off Hostinger auto-renew, let both Crazy Domains Linux products lapse in Jan 2027. No need to move
+   Moodle's email if Moodle is retired.
+4. **turbooutsourcing.com.au**: old project, retire (owner). Remove from WP Ultimate; let the domain lapse.
+
 ## Moodle (bizlearn)
 
 **Where Moodle actually is (confirmed 9 Dec 2026):** `https://yfd.bizlearn.com.au` (Moodle, Moove theme, set up
