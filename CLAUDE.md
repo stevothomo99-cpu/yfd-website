@@ -250,8 +250,8 @@ Crazy Domains hosting product is needed for Moodle. Steps:
 - [ ] Identify Moodle's provider (72.60.72.151) and regain the login there
 - [ ] Moodle: export users (Site administration → Users → Bulk user actions → Download) and course completion reports;
       back up each course (.mbz)
-- [ ] Optional: a full server snapshot/backup if Crazy Domains offers one
-- [ ] Store all exports in SharePoint (Marketing → 2027 YFD Rebuild), then let the server lapse (auto-renew is OFF)
+- [ ] Optional: a full snapshot/backup from the new provider
+- [ ] Store all exports in SharePoint (Marketing → 2027 YFD Rebuild), then decide whether to keep paying for Moodle at all
 Course content itself is in Articulate Rise; buyers are also in WordPress → WooCommerce → Customers/Orders.
 
 ## Cut-over checklist (brief §10)
