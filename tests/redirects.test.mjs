@@ -212,8 +212,8 @@ test('every old blog post is kept or redirected (at most one hop)', () => {
 });
 
 // Every page in the old site's page-sitemap.xml (pulled 9 Dec 2026), plus /privacy-policy/, must still resolve.
-// (/ebs/ is excluded until the campaign page is built.)
 const OLD_PAGES = [
+  "/ebs/",
   "/",
   "/income-statement-preparation/",
   "/individual-tax-services/",

@@ -93,6 +93,9 @@ tests/               redirect map, built-site checks, enquiry handler (npm test)
 ```
 
 - `public/` is build output, not committed. `npm install && npm test` builds and runs all checks (130+). Keep them passing.
+- **Shared form:** the enquiry form lives in `src/partials/enquiry-form.html`; pages pull it in with
+  `<!--include enquiry-form source=XYZ-->`. `source` must be a key in `SOURCES` (`lib/enquiry.mjs`) or it's ignored; add a
+  key there for each new campaign page.
 - **Page meta block** at the top of each page: `title`, `description` (both required), optional `noindex: true`,
   optional `jsonld: org|courses`. Blog articles add `published`, `updated` (YYYY-MM-DD) and `headline`; the build then
   emits Article structured data (author Steve Thomas, CA). New article = copy an existing one; add it to `/blog/`. See the comment at the top of `scripts/build.mjs`.
@@ -221,7 +224,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 | `/bas-due-dates/` | BAS due dates 2026–27: quarterly (self vs agent) + monthly + other key dates; .ics calendar downloads; script greys past dates and highlights the next. Built as a linkable asset (SEO review) | **Built** (update every June) |
 | `/privacy-policy/`, `/refund-policy/` | Rewritten from scratch 9 Dec 2026 (the old privacy policy was HubSpot's with the name swapped; the old refund page was WooCommerce's sample). Courses: NO change-of-mind refunds (owner: students get full access immediately); ACL rights still stated. `/refund_returns/` → `/refund-policy/` | **Built** (worth a quick legal review) |
 | `/blog/` + 5 articles | Lean blog (owner, 9 Dec 2026): BAS vs tax agent vs accountant; bank reconciliation; 6 Xero mistakes; 10 bookkeeping tips; financial health check. Same URLs, refreshed for 2026, by Steve Thomas CA. The other 29 posts 301 to the nearest page (COVID/dated → `/blog/`); a test checks every old post | **Built** |
-| `/ebs/` | Campaign page, `noindex` | To build |
+| `/ebs/` | EBS Entrepreneurs Summit landing page (trade booth/conference, twice a year; QR code target). `noindex`, not in nav or sitemap. Offer: 3 months bookkeeping free per Summit enquiry + SiteMargin founding-trial priority (owner's existing terms). Form tags enquiries "EBS Summit" in HubSpot (note + deal name) | **Built** (refresh copy before each event) |
 
 ## Redirect map (`vercel.json`)
 
@@ -261,7 +264,6 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 9. Badges still missing: official **Xero Gold Partner** badge (Xero HQ) and ICB's official **Member** logo. Is YFD a
    registered CA practice (only then the CA ANZ firm logo)?
 10. Team: photos of Steve, Phil, Andre, Joshy (Joel and Kim exist; add all six together); bios for Andre and Joshy.
-11. `/ebs/` campaign: what is the EBS offer and is it current?
 
 Done: HubSpot (token, pipeline, owner; verified), Google Business Profile + reviews, social links, pricing/GST,
 full-time staff, location pages, team, overseas-team wording, industries, trust badges (TPB, Xero advisor, ICB).

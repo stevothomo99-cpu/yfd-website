@@ -75,7 +75,14 @@ export function build() {
 
   for (const file of walk(pagesDir).filter(f => f.endsWith('.html')).sort()) {
     const rel = relative(pagesDir, file);
-    const { meta, content } = parsePage(readFileSync(file, 'utf8'), rel);
+    const parsed = parsePage(readFileSync(file, 'utf8'), rel);
+    const { meta } = parsed;
+    // <!--include name key=value--> pulls in src/partials/name.html, replacing {{key}} with value.
+    const content = parsed.content.replace(/<!--include ([\w-]+)((?: [\w-]+=[\w-]*)*)-->/g, (m, name, args) => {
+      let part = readFileSync(join(SRC, 'partials', `${name}.html`), 'utf8');
+      for (const [, k, v] of args.matchAll(/ ([\w-]+)=([\w-]*)/g)) part = part.replaceAll(`{{${k}}}`, v);
+      return part.trimEnd();
+    });
     const path = urlPathFor(rel);
     const url = path ? ORIGIN + path : ORIGIN + '/';
     const noindex = meta.noindex === 'true' || path === null;

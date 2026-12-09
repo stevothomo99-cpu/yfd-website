@@ -27,6 +27,14 @@ test('honeypot and too-fast submissions are treated as spam', () => {
   assert.equal(validateEnquiry({ ...good, started: NOW - 500 }, NOW).spam, true);
 });
 
+test('known source is recorded; unknown source ignored', () => {
+  const d = validateEnquiry({ ...good, source: 'ebs' }, NOW).data;
+  assert.equal(d.source, 'EBS Summit');
+  assert.equal(dealProperties(d, 'p', 's').dealname, 'YFD website enquiry (EBS Summit) - Lee Building');
+  assert.match(noteBody(d), /Source: EBS Summit/);
+  assert.equal(validateEnquiry({ ...good, source: '<script>' }, NOW).data.source, '');
+});
+
 test('HubSpot payloads', () => {
   const d = validateEnquiry(good, NOW).data;
   assert.deepEqual(contactProperties(d), { email: 'sam@example.com', firstname: 'Sam', lifecyclestage: 'lead',

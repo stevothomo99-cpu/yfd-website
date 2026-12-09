@@ -13,52 +13,7 @@ description: Book a free, confidential chat about bookkeeping, BAS, payroll, tax
   <section class="section">
     <div class="wrap split">
       <div>
-        <form class="form" id="enquiry" novalidate>
-          <div>
-            <label for="firstname">First name</label>
-            <input id="firstname" name="firstname" autocomplete="given-name" required>
-          </div>
-          <div>
-            <label for="lastname">Last name <span class="opt">(optional)</span></label>
-            <input id="lastname" name="lastname" autocomplete="family-name">
-          </div>
-          <div>
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div>
-            <label for="phone">Phone <span class="opt">(optional)</span></label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel">
-          </div>
-          <div>
-            <label for="company">Business name <span class="opt">(optional)</span></label>
-            <input id="company" name="company" autocomplete="organization">
-          </div>
-          <div>
-            <label for="service">What can we help with?</label>
-            <select id="service" name="service">
-              <option value="">Choose one</option>
-              <option>Bookkeeping &amp; BAS</option>
-              <option>Payroll</option>
-              <option>CFO &amp; cash flow</option>
-              <option>Accounts receivable &amp; payable</option>
-              <option>Tax returns</option>
-              <option>Xero training</option>
-              <option>Something else</option>
-            </select>
-          </div>
-          <div class="full">
-            <label for="message">Your message</label>
-            <textarea id="message" name="message" required placeholder="E.g. We're a building company with 8 staff on Xero, and we're behind on our BAS."></textarea>
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label for="website">Leave this empty</label>
-            <input id="website" name="website" tabindex="-1" autocomplete="off">
-          </div>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          <button class="btn btn-primary" type="submit">Send message</button>
-          <p class="privacy">We'll use your details to reply to your enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
-        </form>
+        <!--include enquiry-form source=-->
       </div>
 
       <aside class="aside">
@@ -81,46 +36,3 @@ description: Book a free, confidential chat about bookkeeping, BAS, payroll, tax
     </div>
   </section>
 
-<script>
-(function () {
-  var form = document.getElementById('enquiry');
-  var status = document.getElementById('form-status');
-  var button = form.querySelector('button');
-  var started = Date.now();
-
-  // /contact-us/?service=xero-training preselects the service (used by the course page's Enrol buttons).
-  var PRESET = { 'xero-training': 'Xero training', 'payroll': 'Payroll', 'cfo': 'CFO & cash flow', 'bookkeeping': 'Bookkeeping & BAS', 'arap': 'Accounts receivable & payable', 'tax': 'Tax returns' };
-  var wanted = PRESET[new URLSearchParams(location.search).get('service')];
-  if (wanted) form.service.value = wanted;
-  var FALLBACK = 'Sorry, your message couldn’t be sent. Please call (07) 3707 3200 or email helpme@yourfinancedept.com.au.';
-
-  function show(kind, text) { status.className = 'form-status ' + kind; status.textContent = text; }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
-    data.started = started;
-    if (!data.firstname || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '') || !data.message) {
-      show('err', 'Please add your first name, a valid email address and a short message.');
-      return;
-    }
-    button.disabled = true;
-    button.textContent = 'Sending…';
-    fetch('/api/enquiry/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, body: b }; }); })
-      .then(function (r) {
-        if (r.ok) {
-          form.reset();
-          show('ok', 'Thanks — we’ve got your message and will be in touch shortly.');
-          button.textContent = 'Sent';
-          return;
-        }
-        var fields = r.body && r.body.fields;
-        show('err', fields ? Object.keys(fields).map(function (k) { return fields[k]; }).join(' ') : FALLBACK);
-        button.disabled = false; button.textContent = 'Send message';
-      })
-      .catch(function () { show('err', FALLBACK); button.disabled = false; button.textContent = 'Send message'; });
-  });
-})();
-</script>

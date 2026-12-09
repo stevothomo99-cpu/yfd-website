@@ -9,9 +9,7 @@ const OUT = new URL('../public/', import.meta.url).pathname;
 // Section 3 KEEP URLs that aren't built yet. Links to these are allowed (they
 // exist on the live site today and will be built before cut-over); links to
 // anything else that doesn't exist are a bug. Remove entries as pages are built.
-const PLANNED = new Set([
-  '/ebs/',
-]);
+const PLANNED = new Set([]);
 
 const walk = d => readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const pages = walk(OUT).filter(f => f.endsWith('.html'));
@@ -19,7 +17,7 @@ const exists = path => existsSync(join(OUT, path)) || existsSync(join(OUT, path,
 
 test('built pages', () => {
   for (const p of ['index.html', 'bas/index.html', 'bookkeeping-services/index.html',
-    'payroll-management/index.html', 'pricing/index.html', 'contact-us/index.html', 'xero-courses/index.html', 'services-cfo/index.html', 'bookkeeping-for-the-trades/index.html', 'who-we-are/index.html', 'accounts-receivable-payable-services-arap/index.html', 'individual-tax-services/index.html', '404.html']) {
+    'payroll-management/index.html', 'pricing/index.html', 'contact-us/index.html', 'xero-courses/index.html', 'services-cfo/index.html', 'bookkeeping-for-the-trades/index.html', 'who-we-are/index.html', 'ebs/index.html', 'accounts-receivable-payable-services-arap/index.html', 'individual-tax-services/index.html', '404.html']) {
     assert.ok(existsSync(join(OUT, p)), `missing ${p}`);
   }
 });
@@ -83,4 +81,11 @@ test('every structured-data block is valid JSON', () => {
       assert.doesNotThrow(() => JSON.parse(json), `${file.slice(OUT.length)} has invalid JSON-LD`);
     }
   }
+});
+
+test('/ebs/ is a campaign page: noindex, out of the sitemap, tags enquiries as EBS', () => {
+  const html = readFileSync(join(OUT, 'ebs/index.html'), 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.match(html, /name="source" value="ebs"/);
+  assert.ok(!readFileSync(join(OUT, 'sitemap.xml'), 'utf8').includes('/ebs/'));
 });
