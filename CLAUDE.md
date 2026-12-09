@@ -241,6 +241,11 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
   nothing answers on it (HTTP timeout). A leftover from before Moodle moved. Let it lapse (auto-renew off).
 - Domain yourfinancedept.com.au registered to 29 Nov 2028. Email is on Microsoft 365, not Crazy Domains (to confirm).
 
+**Tidy-up window (9 Dec 2026):** the owner renewed BOTH Crazy Domains Linux products (the bizlearn.com.au
+"Linux Hosting – Premium Classic" and the "Standard Linux Server") for one month, to about **8–9 Jan 2027**, while the mess
+is sorted. Both should then lapse (keep auto-renew OFF), unless the bizlearn hosting (ID 19016915?) still carries Moodle's
+outgoing email account: in that case move Moodle's email (e.g. to Hostinger email or Microsoft 365 SMTP) first.
+
 ## Moodle (bizlearn)
 
 **Where Moodle actually is (confirmed 9 Dec 2026):** `https://yfd.bizlearn.com.au` (Moodle, Moove theme, set up
