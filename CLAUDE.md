@@ -169,7 +169,8 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
   intended one: Lead/Enquiry → Discovery Call → Proposal Sent → Client Won.
 - Vercel env vars on `yfd-website-d67g`:
   - `HUBSPOT_TOKEN`: required (private app token, `crm.objects.contacts.write` + `crm.objects.deals.write`).
-    **Not set yet.** Until it is, the form shows "please call or email".
+    **Set 9 Dec 2026** (Production; private app "YFD Website"). **Verified end to end:** a test enquiry created the
+    contact (lifecycle Lead) and the note in HubSpot.
   - `HUBSPOT_YFD_PIPELINE_ID`, `HUBSPOT_YFD_STAGE_ID`: optional; without them enquiries arrive as contact + note only.
 - The old site used an ActiveCampaign form (`[activecampaign form=8]`).
 
@@ -220,7 +221,8 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 5. OK to name Plerion / Circumvent / Damn Secure on the startups page?
 6. Is the free Business Financial Performance Review (from the old home page, now on `/services-cfo/`) still offered?
    Testimonials beyond the three Google reviews; any client stories.
-7. HubSpot: add `HUBSPOT_TOKEN`. There is ONE HubSpot account (YFD's); SiteMargin's key is a private app inside it.
+7. HubSpot: token done and verified. Remaining: create a YFD deal pipeline, then set `HUBSPOT_YFD_PIPELINE_ID`/`STAGE_ID`.
+   (Old note:) add `HUBSPOT_TOKEN`. There is ONE HubSpot account (YFD's); SiteMargin's key is a private app inside it.
    Recommended: a separate private app "YFD Website" (contacts.write + deals.write) so either key can be revoked alone;
    the owner may instead ask to copy SiteMargin's. Also create a YFD pipeline.
 8. A reply-time promise for the contact page? (Competitors use one; none stated until the owner gives a number.)
