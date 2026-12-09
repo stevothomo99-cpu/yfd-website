@@ -77,3 +77,12 @@ test('titles fit in Google results (<= 60 chars) and descriptions (<= 160)', () 
     assert.ok(desc.length <= 160, `${file.slice(OUT.length)} description is ${desc.length} chars`);
   }
 });
+
+test('every structured-data block is valid JSON', () => {
+  for (const file of pages) {
+    const html = readFileSync(file, 'utf8');
+    for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      assert.doesNotThrow(() => JSON.parse(json), `${file.slice(OUT.length)} has invalid JSON-LD`);
+    }
+  }
+});

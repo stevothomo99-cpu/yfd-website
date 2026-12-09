@@ -232,7 +232,9 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
    Recommended: a separate private app "YFD Website" (contacts.write + deals.write) so either key can be revoked alone;
    the owner may instead ask to copy SiteMargin's. Also create a YFD pipeline.
 8. A reply-time promise for the contact page? (Competitors use one; none stated until the owner gives a number.)
-9. Meta Pixel (179995944182310) and GA4: add at cut-over.
+9. Xero courses: roughly how many hours is each course? (Add `courseWorkload` to `src/jsonld-courses.html`; it was
+   left out rather than guessed.)
+10. Meta Pixel (179995944182310) and GA4: add at cut-over.
 10. Trust badge files (Xero Gold Partner, TPB symbol, ICB member logo),
     whether YFD is a registered CA/CPA practice, and the Google reviews link.
 11. If YFD has a Google Business Profile at an unstaffed address, switch it to a service-area business.
@@ -307,6 +309,11 @@ Course content itself is in Articulate Rise; buyers are also in WordPress → Wo
 
 ## History worth knowing
 
+- Social: YFD Facebook `facebook.com/YourFinanceDept`, LinkedIn `linkedin.com/company/13583632/`, Instagram
+  `instagram.com/yourfinancedepartment/`. SiteMargin's own Facebook is `facebook.com/profile.php?id=61591075967774`
+  (not YFD's: keep it out of YFD's sameAs; add it to sitemargin.com.au instead).
+- 9 Dec 2026: sameAs (Facebook, LinkedIn, Instagram) in the org structured data; footer social links; Course
+  structured data (ItemList) on `/xero-courses/`; HubSpot pipeline + owner set and verified.
 - 8 Dec 2026: SEO pass (fixes 1–3 of the review): titles/descriptions shortened and tested, search terms worked
   into every service page, cross-links added. Still to do from the review: Course schema, `sameAs`, 1200×630 share
   image, content additions (BAS due dates, Payday Super, bookkeeper cost), consistent business details off-site.
