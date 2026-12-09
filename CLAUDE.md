@@ -178,6 +178,8 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
   = `1998139849`, `HUBSPOT_YFD_STAGE_ID` = `3436662216` ("Early Access Enquiry", its first stage). Deals are named
   "YFD website enquiry - …", which keeps them out of SiteMargin's lifecycle sync (it only matches deal names starting
   "SiteMargin"; see profitlens `src/lib/hubspot.ts`). Don't rename them to start with "SiteMargin".
+  `HUBSPOT_OWNER_ID` = `93857232` (Steven Thomas): owner of new contacts and every website deal, so they show in
+  "My contacts/deals" (added after the owner couldn't find unowned test records).
 
 ## Site structure
 

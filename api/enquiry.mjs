@@ -7,6 +7,7 @@
 //                              crm.objects.contacts.write + crm.objects.deals.write
 //   HUBSPOT_YFD_PIPELINE_ID    optional. Deal pipeline for website enquiries.
 //   HUBSPOT_YFD_STAGE_ID       optional. Entry stage in that pipeline.
+//   HUBSPOT_OWNER_ID           optional. Owner for NEW contacts and every deal (existing contacts keep theirs).
 // Without the two pipeline variables, enquiries still arrive as a contact + note.
 import { validateEnquiry, contactProperties, dealProperties, noteBody, existingContactId } from '../lib/enquiry.mjs';
 
@@ -43,7 +44,7 @@ export default async function handler(req, res) {
   try {
     // 1. Contact (create, or reuse the existing one - never overwrite it).
     let contactId;
-    const c = await hs('/crm/v3/objects/contacts', 'POST', { properties: contactProperties(d) });
+    const c = await hs('/crm/v3/objects/contacts', 'POST', { properties: contactProperties(d, process.env.HUBSPOT_OWNER_ID) });
     if (c.ok) contactId = c.data.id;
     else if (c.status === 409) contactId = existingContactId(c.data.message);
     if (!contactId) throw new Error(`contact create failed: ${c.status} ${c.data.message || ''}`);
@@ -54,7 +55,7 @@ export default async function handler(req, res) {
     const stage = process.env.HUBSPOT_YFD_STAGE_ID;
     if (pipeline && stage) {
       const deal = await hs('/crm/v3/objects/deals', 'POST', {
-        properties: dealProperties(d, pipeline, stage),
+        properties: dealProperties(d, pipeline, stage, process.env.HUBSPOT_OWNER_ID),
         associations: [{ to: { id: contactId }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 3 }] }],
       });
       if (deal.ok) dealId = deal.data.id;

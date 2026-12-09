@@ -72,6 +72,19 @@ test('creates contact + note; no deal without a pipeline', async () => {
   assert.deepEqual(calls.map(c => c.path), ['/crm/v3/objects/contacts', '/crm/v3/objects/notes']);
 });
 
+test('owner is set on new contacts and deals when configured', async () => {
+  const { calls } = await run({ ...good, started: Date.now() - 60_000 },
+    { env: { HUBSPOT_YFD_PIPELINE_ID: 'p1', HUBSPOT_YFD_STAGE_ID: 's1', HUBSPOT_OWNER_ID: '42' } });
+  assert.equal(calls[0].body.properties.hubspot_owner_id, '42');
+  assert.equal(calls[1].body.properties.hubspot_owner_id, '42');
+});
+
+test('no owner property when HUBSPOT_OWNER_ID is unset', () => {
+  const d = validateEnquiry(good, NOW).data;
+  assert.equal('hubspot_owner_id' in contactProperties(d), false);
+  assert.equal('hubspot_owner_id' in dealProperties(d, 'p', 's'), false);
+});
+
 test('creates a deal when a pipeline is configured', async () => {
   const { calls } = await run({ ...good, started: Date.now() - 60_000 },
     { env: { HUBSPOT_YFD_PIPELINE_ID: 'p1', HUBSPOT_YFD_STAGE_ID: 's1' } });
