@@ -234,9 +234,12 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 - **WP Ultimate Classic 2025** (WordPress hosting, active): hosts yourfinancedept.com.au (website IP 122.201.127.230)
   AND beyondthecloud.net.au, bizlearn.com.au, turbooutsourcing.com.au. **Do NOT cancel at cut-over**: only remove the
   YFD site from it once the domain points to Vercel. Beyond the Cloud still brings in leads.
-- **Linux Hosting – Premium Classic, primary domain bizlearn.com.au** (cPanel shared hosting, bought 28 Oct 2025):
-  expired 8 Dec 2026. Probably NOT running Moodle any more (see below); confirm its Server Details IP isn't 72.60.72.151,
-  glance at cPanel for old data, then let it lapse. **Keep the bizlearn.com.au DOMAIN**: Moodle's address depends on it.
+- **Linux Hosting – Premium Classic, primary domain bizlearn.com.au** (cPanel shared hosting, cPanel user `bizlearn`,
+  **IP 112.109.82.145**): the OLD Moodle's home (`courses.yourfinancedept.com.au` points here) AND it still hosts the
+  mailbox the new Moodle sends email from (`admin@courses.yourfinancedept.com.au`, SMTP cp-wc38.syd02…:465). Renewed to
+  ~Jan 2027. Before it lapses: full cPanel backup (Backup tab) to SharePoint, and move Moodle's outgoing email
+  (Moodle → Site administration → Server → Email → Outgoing mail configuration) to a surviving mailbox
+  (Hostinger email for bizlearn.com.au, or Microsoft 365), then send a test. **Keep the bizlearn.com.au DOMAIN**: Moodle's address depends on it.
 - **Standard Linux Server** (self-managed VPS, IP 65.254.93.74, `…syd02.dsuser.network`): renewed by mistake to 9 Jan 2027;
   nothing answers on it (HTTP timeout). A leftover from before Moodle moved. Let it lapse (auto-renew off).
 - Domain yourfinancedept.com.au registered to 29 Nov 2028. Email is on Microsoft 365, not Crazy Domains (to confirm).
@@ -259,7 +262,7 @@ NEVER copy them into this repo:
   Plan: Cloud Startup Hosting, created 18 Nov 2025, daily backups on. **Account confirmed in the owner's name** (9 Dec 2026).
 - **Moodle's outgoing email** uses an account on Crazy Domains Linux hosting **ID 19016915** (SMTP server cp-wc38.syd02…,
   port 465). If that's the expired bizlearn hosting, Moodle can't send email (password resets etc.): renew it 1 month.
-- `courses.yourfinancedept.com.au` has an A record → 112.109.82.145 (likely the original Moodle; obsolete). At cut-over,
+- `courses.yourfinancedept.com.au` has an A record → 112.109.82.145 (the old Moodle on the bizlearn cPanel hosting). At cut-over,
   remove it or redirect to `/xero-courses/`.
 - WordPress admin includes the freelancer's account (`guillermo@…`): remove after the transfer. Owner advised to change
   the Moodle admin, Edwiser, email-account passwords (all were shared with the freelancer and in a screenshot).
