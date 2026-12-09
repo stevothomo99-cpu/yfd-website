@@ -308,6 +308,61 @@
       "statusCode": 301
     },
     {
+      "source": "/refund_returns{/}?",
+      "destination": "/refund-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cart{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/eb-single-course{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/enroll-students{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/enroll-students-new{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you-for-purchase{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/my-account{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/user-account{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/user-account-new{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/user-account-new-2{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
       "source": "/sitemap_index.xml",
       "destination": "/sitemap.xml",
       "statusCode": 301

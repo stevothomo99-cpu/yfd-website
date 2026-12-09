@@ -8,7 +8,7 @@
 // Sources need a "{/}?" suffix (or a regex), and this test catches that.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { getTransformedRoutes } from '@vercel/routing-utils';
 
 const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
@@ -208,5 +208,61 @@ test('every old blog post is kept or redirected (at most one hop)', () => {
     const r = resolve(APEX, url);
     assert.ok(r.hops.length <= 1, `${url} takes ${r.hops.length} hops`);
     assert.ok(r.path.endsWith('/'), `${url} -> ${r.path}`);
+  }
+});
+
+// Every page in the old site's page-sitemap.xml (pulled 9 Dec 2026), plus /privacy-policy/, must still resolve.
+// (/ebs/ is excluded until the campaign page is built.)
+const OLD_PAGES = [
+  "/",
+  "/income-statement-preparation/",
+  "/individual-tax-services/",
+  "/accounting-bookkeeping-gold-coast/",
+  "/accounting-sunshine-coast/",
+  "/services-cfo/",
+  "/cash-flow-management/",
+  "/financial-mentorship/",
+  "/small-business-tax-services/",
+  "/income-tax-returns/",
+  "/who-we-are/",
+  "/management-accounting-services/",
+  "/payroll-management/",
+  "/accounts-receivable-payable-services-arap/",
+  "/financial-statement-preparation/",
+  "/accounting-brisbane/",
+  "/accounting-sydney/",
+  "/bookkeeping-services/",
+  "/bas/",
+  "/thank-you-for-purchase/",
+  "/eb-my-courses/",
+  "/user-account/",
+  "/my-account/",
+  "/refund_returns/",
+  "/shop/",
+  "/enroll-students/",
+  "/short-courses/",
+  "/xero-courses/",
+  "/checkout/",
+  "/eb-all-courses/",
+  "/eb-single-course/",
+  "/user-account-new/",
+  "/user-account-new-2/",
+  "/my-courses-new/",
+  "/edwiser-shop/",
+  "/edwiser-single-product/",
+  "/edwiser-cart/",
+  "/edwiser-checkout/",
+  "/edwiser-thank-you-for-purchase/",
+  "/enroll-students-new/",
+  "/cart/",
+  "/privacy-policy/"
+];
+
+test('every old page is kept or redirected (at most one hop)', () => {
+  const built = p => existsSync(new URL('../public' + p + 'index.html', import.meta.url));
+  for (const url of OLD_PAGES) {
+    const r = resolve(APEX, url);
+    assert.ok(r.hops.length <= 1, `${url} takes ${r.hops.length} hops`);
+    assert.ok(r.hops.length === 1 || built(url), `${url} is neither redirected nor built`);
   }
 });

@@ -219,6 +219,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 | `/individual-tax-services/` | "Tax returns, bundled with your books": company, trust, sole trader and individual returns via YFD's registered tax agent partners; YFD is the one point of contact. Absorbs small-business tax + income tax returns | **Built** |
 | `/xero-courses/` | Full course page: 3 courses, dual and Master Class packages, FAQ | **Built** (enrol links pending) |
 | `/bas-due-dates/` | BAS due dates 2026–27: quarterly (self vs agent) + monthly + other key dates; .ics calendar downloads; script greys past dates and highlights the next. Built as a linkable asset (SEO review) | **Built** (update every June) |
+| `/privacy-policy/`, `/refund-policy/` | Rewritten from scratch 9 Dec 2026 (the old privacy policy was HubSpot's with the name swapped; the old refund page was WooCommerce's sample). Courses: NO change-of-mind refunds (owner: students get full access immediately); ACL rights still stated. `/refund_returns/` → `/refund-policy/` | **Built** (worth a quick legal review) |
 | `/blog/` + 5 articles | Lean blog (owner, 9 Dec 2026): BAS vs tax agent vs accountant; bank reconciliation; 6 Xero mistakes; 10 bookkeeping tips; financial health check. Same URLs, refreshed for 2026, by Steve Thomas CA. The other 29 posts 301 to the nearest page (COVID/dated → `/blog/`); a test checks every old post | **Built** |
 | `/ebs/` | Campaign page, `noindex` | To build |
 
@@ -236,8 +237,9 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
   `/eb-*`, `/my-courses-new/`, `/short-courses/`, `/training-services/`) → `/xero-courses/`. Repoint to Thinkific
   once the school URL exists.
 - Old Yoast sitemaps → `/sitemap.xml`.
-- Left to 404 on purpose: `/my-account/`, `/user-account*`, `/thank-you-for-purchase/`, `/refund_returns/`,
-  `/blog/page/N/`, `?page_id=` URLs, `/wp-content/*`.
+- Shop/student pages (`/cart/`, `/checkout/`, `/my-account/`, `/user-account*`, `/enroll-students*`, `/eb-single-course/`,
+  `/thank-you-for-purchase/`) → `/xero-courses/`; `/refund_returns/` → `/refund-policy/`. A test checks every page in the old
+  page sitemap is built or redirected. Still left to 404: `?page_id=` URLs and `/wp-content/*`.
 
 ## Yearly maintenance
 
