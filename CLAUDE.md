@@ -246,7 +246,19 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 **Where Moodle actually is (confirmed 9 Dec 2026):** `https://yfd.bizlearn.com.au` (Moodle, Moove theme, set up
 ~20 Nov 2025) resolves to **72.60.72.151**, which is NOT Crazy Domains (website 122.201.127.230, old server 65.254.93.74).
 The owner moved Moodle to another provider (possibly Hostinger; check ipinfo.io and Oct–Nov 2025 invoices). Neither
-Crazy Domains hosting product is needed for Moodle. Steps:
+Crazy Domains hosting product is needed for Moodle.
+
+From the owner's hand-over note from the Fiverr developer who moved Moodle (9 Dec 2026). Credentials exist in that note:
+NEVER copy them into this repo:
+- **Moodle hosting: Hostinger** (hPanel → websites → yfd.bizlearn.com.au; path `/domains/yfd.bizlearn.com.au/public_html`).
+  "Access: account shared". Confirm the Hostinger account and billing are in the OWNER's name, not the freelancer's.
+- **Moodle's outgoing email** uses an account on Crazy Domains Linux hosting **ID 19016915** (SMTP server cp-wc38.syd02…,
+  port 465). If that's the expired bizlearn hosting, Moodle can't send email (password resets etc.): renew it 1 month.
+- `courses.yourfinancedept.com.au` has an A record → 112.109.82.145 (likely the original Moodle; obsolete). At cut-over,
+  remove it or redirect to `/xero-courses/`.
+- WordPress admin includes the freelancer's account (`guillermo@…`): remove after the transfer. Owner advised to change
+  the Moodle admin, Edwiser, email-account passwords (all were shared with the freelancer and in a screenshot).
+Steps:
 - [ ] Identify Moodle's provider (72.60.72.151) and regain the login there
 - [ ] Moodle: export users (Site administration → Users → Bulk user actions → Download) and course completion reports;
       back up each course (.mbz)
