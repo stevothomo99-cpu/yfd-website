@@ -218,6 +218,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 | `/accounts-receivable-payable-services-arap/` | AR/AP: explains "what is ARAP" (the searches it gets) then sells the service. 45 clicks, 4th-best page | **Built** |
 | `/individual-tax-services/` | "Tax returns, bundled with your books": company, trust, sole trader and individual returns via YFD's registered tax agent partners; YFD is the one point of contact. Absorbs small-business tax + income tax returns | **Built** |
 | `/xero-courses/` | Full course page: 3 courses, dual and Master Class packages, FAQ | **Built** (enrol links pending) |
+| `/bas-due-dates/` | BAS due dates 2026–27: quarterly (self vs agent) + monthly + other key dates; .ics calendar downloads; script greys past dates and highlights the next. Built as a linkable asset (SEO review) | **Built** (update every June) |
 | `/blog/` + 5 articles | Lean blog (owner, 9 Dec 2026): BAS vs tax agent vs accountant; bank reconciliation; 6 Xero mistakes; 10 bookkeeping tips; financial health check. Same URLs, refreshed for 2026, by Steve Thomas CA. The other 29 posts 301 to the nearest page (COVID/dated → `/blog/`); a test checks every old post | **Built** |
 | `/ebs/` | Campaign page, `noindex` | To build |
 
@@ -237,6 +238,12 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 - Old Yoast sitemaps → `/sitemap.xml`.
 - Left to 404 on purpose: `/my-account/`, `/user-account*`, `/thank-you-for-purchase/`, `/refund_returns/`,
   `/blog/page/N/`, `?page_id=` URLs, `/wp-content/*`.
+
+## Yearly maintenance
+
+- **Every June:** update `/bas-due-dates/` for the new financial year. Run `python3 scripts/make-bas-calendars.py <YYYY>`
+  (the year the FY starts) for the .ics files and its date list, check the ATO site for deferrals, update the page's tables
+  (agent dates: Q1 25 Nov, Q2 none, Q3 26 May, Q4 25 Aug, each moved off weekends), title, links and `updated` date.
 
 ## Open questions for the owner
 

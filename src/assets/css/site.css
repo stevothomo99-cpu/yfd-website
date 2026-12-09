@@ -343,3 +343,6 @@ p { margin: 0 0 1em; }
 .post-list a:hover { border-color: var(--blue); }
 .post-list h2 { font-size: 1.2rem; margin: 0 0 .35em; color: var(--charcoal); }
 .post-list p { margin: 0; color: var(--muted); }
+.due-table tr.past td { color: #9aa3ab; }
+.due-table tr.next td { background: var(--blue-wash); font-weight: 600; color: var(--charcoal); }
+.due-table tr.next td:first-child::before { content: "Next \2192  "; color: var(--blue-ink); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
