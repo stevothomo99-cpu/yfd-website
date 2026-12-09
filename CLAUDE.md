@@ -67,7 +67,8 @@ on Vercel. The live WordPress site stays untouched until cut-over.
   Team photos: put square photos in `src/assets/img/team/<first-last>.jpg` (~400px) and replace the initials inside
   `<div class="avatar">` on `/who-we-are/` with `<img src="..." alt="Name">`. The owner will send photos.
 - Xero courses (from the old WooCommerce shop): Standard, Advanced, Payroll $199 each; Dual Certificate (any two) $300;
-  Master Class (all three) $499. Self-paced, lifetime access, YFD certificate (not Xero's own certification).
+  Master Class (all three) $499. About 8–10 hours per course for a beginner (owner, 9 Dec 2026; structured data uses
+  10 h, Master Class 30 h). Self-paced, lifetime access, YFD certificate (not Xero's own certification).
   "Enrol" buttons go to `/contact-us/?service=xero-training` (preselects the form). Stripe Payment Links later (deferred).
 - Reviews: 5.0 on Google. The home page quotes three public Google reviews (Jon Harry, Marlene Curreen, Ben Price).
 - **Never present stock-photo models as YFD staff or clients.** Don't name clients (Plerion, Circumvent, Damn Secure)
@@ -232,8 +233,6 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
    Recommended: a separate private app "YFD Website" (contacts.write + deals.write) so either key can be revoked alone;
    the owner may instead ask to copy SiteMargin's. Also create a YFD pipeline.
 8. A reply-time promise for the contact page? (Competitors use one; none stated until the owner gives a number.)
-9. Xero courses: roughly how many hours is each course? (Add `courseWorkload` to `src/jsonld-courses.html`; it was
-   left out rather than guessed.)
 10. Meta Pixel (179995944182310) and GA4: add at cut-over.
 10. Trust badge files (Xero Gold Partner, TPB symbol, ICB member logo),
     whether YFD is a registered CA/CPA practice, and the Google reviews link.
