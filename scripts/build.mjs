@@ -83,6 +83,19 @@ export function build() {
     let headExtra = '';
     if (noindex) headExtra += '<meta name="robots" content="noindex">\n';
     if (meta.jsonld) headExtra += readFileSync(join(SRC, `jsonld-${meta.jsonld}.html`), 'utf8');
+    if (meta.published) {
+      // Blog article: Article structured data from the meta block.
+      const article = {
+        '@context': 'https://schema.org', '@type': 'Article',
+        headline: meta.headline || meta.title.split(' | ')[0],
+        description: meta.description,
+        datePublished: meta.published, dateModified: meta.updated || meta.published,
+        author: { '@type': 'Person', name: 'Steve Thomas', jobTitle: 'Founder & CFO, Chartered Accountant' },
+        publisher: { '@type': 'Organization', name: 'Your Finance Department Pty Ltd', logo: { '@type': 'ImageObject', url: ORIGIN + '/assets/img/logo.png' } },
+        mainEntityOfPage: url,
+      };
+      headExtra += `<script type="application/ld+json">\n${JSON.stringify(article, null, 2)}\n</script>\n`;
+    }
 
     const html = fillSite(layout
       .replaceAll('{{title}}', escapeHtml(meta.title))

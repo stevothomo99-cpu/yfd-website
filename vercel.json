@@ -158,6 +158,156 @@
       "statusCode": 301
     },
     {
+      "source": "/becoming-a-bookkeeper-things-you-need-to-know-to-be-competitive-in-the-business{/}?",
+      "destination": "/xero-courses/",
+      "statusCode": 301
+    },
+    {
+      "source": "/surviving-covid-19-a-blueprint-for-small-businesses{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/surviving-covid-19-blueprint-for-small-businesses{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/covid-19-government-stimulus-package-for-small-business{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/impact-of-covid-19-on-small-business-accounting{/}?",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5-cost-cutting-tips-for-the-savvy-cfo-ceo{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-business-growth-planning-checklist{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-to-grow-your-business-10-tried-and-true-ways{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-a-board-can-influence-an-sme-business{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cash-flow-management-tips-for-smes{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-dashboards-can-you-see-whats-coming-6{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7-effective-management-tips-for-the-modern-finance-department{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cashflow-forecasting-the-key-to-survival{/}?",
+      "destination": "/services-cfo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/your-finance-department-acquires-beyond-the-cloud-bookkeeping{/}?",
+      "destination": "/who-we-are/",
+      "statusCode": 301
+    },
+    {
+      "source": "/top-5-tips-for-your-online-e-commerce-store-accounting{/}?",
+      "destination": "/bookkeeping-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-to-get-the-right-accounting-services-for-your-business{/}?",
+      "destination": "/bookkeeping-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/outsource-your-bookkeeping{/}?",
+      "destination": "/bookkeeping-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/keep-your-books-in-order-with-xero-bookkeeping-software{/}?",
+      "destination": "/bookkeeping-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3-handy-tips-to-keep-in-mind-when-hiring-a-bookkeeper{/}?",
+      "destination": "/bookkeeping-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookkeeping-basics-concepts-and-definitions-you-need-for-your-business{/}?",
+      "destination": "/10-tips-for-better-small-business-bookkeeping/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookkeepers-accountants-and-cfos-your-guide-to-financial-service-roles-and-which-of-them-your-business-needs{/}?",
+      "destination": "/whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant/",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-activity-and-tax-tips{/}?",
+      "destination": "/bas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/learn-about-your-small-business-tax-obligations-and-how-to-prepare-for-it{/}?",
+      "destination": "/individual-tax-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tax-returns-101-what-you-need-to-know-about-lodging-a-late-or-outstanding-return{/}?",
+      "destination": "/individual-tax-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tax-offsets-and-how-you-can-use-it-to-benefit-your-small-business{/}?",
+      "destination": "/individual-tax-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/4-tax-season-tips-for-small-business-owners{/}?",
+      "destination": "/individual-tax-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/(.*)",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/(.*)",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/(.*)",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/(.*)",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
       "source": "/sitemap_index.xml",
       "destination": "/sitemap.xml",
       "statusCode": 301

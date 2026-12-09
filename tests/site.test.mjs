@@ -10,9 +10,7 @@ const OUT = new URL('../public/', import.meta.url).pathname;
 // exist on the live site today and will be built before cut-over); links to
 // anything else that doesn't exist are a bug. Remove entries as pages are built.
 const PLANNED = new Set([
-  '/blog/', '/ebs/',
-  '/whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant/',
-  '/what-is-a-bank-reconciliation-and-why-does-your-business-need-it/',
+  '/ebs/',
 ]);
 
 const walk = d => readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });

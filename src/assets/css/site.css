@@ -316,3 +316,30 @@ p { margin: 0 0 1em; }
 .aside-badge { align-self: flex-start; height: 64px; }
 .badges img[src*="tpb"] { height: 66px; }
 .foot-badges .badges img[src*="tpb"] { height: 40px; }
+
+/* Blog articles */
+.article-hero { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 56px 0 36px; }
+.article-hero .wrap, .article-body .wrap { max-width: 780px; }
+.article-hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+.byline { color: var(--muted); font-size: .92rem; margin: 0; }
+.byline strong { color: var(--charcoal); }
+.article-body { padding: 48px 0 72px; }
+.article-body h2 { margin-top: 1.8em; font-size: 1.45rem; }
+.article-body h3 { margin-top: 1.4em; }
+.article-body p, .article-body li { font-size: 1.05rem; color: #34383c; }
+.article-body ul, .article-body ol { padding-left: 1.3em; }
+.article-body li { margin-bottom: .5em; }
+.article-body table { width: 100%; border-collapse: collapse; margin: 1em 0 1.5em; font-size: .97rem; }
+.article-body th, .article-body td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+.article-body th { background: var(--bg-soft); }
+.callout { background: var(--blue-wash); border-left: 4px solid var(--blue); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 1.6em 0; }
+.callout p:last-child { margin-bottom: 0; }
+.article-cta { margin-top: 48px; background: var(--charcoal); color: #d4d9de; border-radius: var(--radius); padding: 28px; }
+.article-cta h2 { color: var(--white); margin: 0 0 .4em; font-size: 1.35rem; }
+.article-cta p { color: #d4d9de; }
+.article-cta .btn-primary { background: var(--blue); color: #06222e; }
+.post-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+.post-list a { display: block; text-decoration: none; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+.post-list a:hover { border-color: var(--blue); }
+.post-list h2 { font-size: 1.2rem; margin: 0 0 .35em; color: var(--charcoal); }
+.post-list p { margin: 0; color: var(--muted); }

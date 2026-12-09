@@ -83,6 +83,33 @@ const MOVED = [
   ['/edwiser-cart/', '/xero-courses/'],
   ['/edwiser-checkout/', '/xero-courses/'],
   ['/edwiser-single-product/false/', '/xero-courses/'],
+  ['/becoming-a-bookkeeper-things-you-need-to-know-to-be-competitive-in-the-business/', '/xero-courses/'],
+  ['/surviving-covid-19-a-blueprint-for-small-businesses/', '/blog/'],
+  ['/surviving-covid-19-blueprint-for-small-businesses/', '/blog/'],
+  ['/covid-19-government-stimulus-package-for-small-business/', '/blog/'],
+  ['/impact-of-covid-19-on-small-business-accounting/', '/blog/'],
+  ['/5-cost-cutting-tips-for-the-savvy-cfo-ceo/', '/services-cfo/'],
+  ['/a-business-growth-planning-checklist/', '/services-cfo/'],
+  ['/how-to-grow-your-business-10-tried-and-true-ways/', '/services-cfo/'],
+  ['/how-a-board-can-influence-an-sme-business/', '/services-cfo/'],
+  ['/cash-flow-management-tips-for-smes/', '/services-cfo/'],
+  ['/business-dashboards-can-you-see-whats-coming-6/', '/services-cfo/'],
+  ['/7-effective-management-tips-for-the-modern-finance-department/', '/services-cfo/'],
+  ['/cashflow-forecasting-the-key-to-survival/', '/services-cfo/'],
+  ['/your-finance-department-acquires-beyond-the-cloud-bookkeeping/', '/who-we-are/'],
+  ['/top-5-tips-for-your-online-e-commerce-store-accounting/', '/bookkeeping-services/'],
+  ['/how-to-get-the-right-accounting-services-for-your-business/', '/bookkeeping-services/'],
+  ['/outsource-your-bookkeeping/', '/bookkeeping-services/'],
+  ['/keep-your-books-in-order-with-xero-bookkeeping-software/', '/bookkeeping-services/'],
+  ['/3-handy-tips-to-keep-in-mind-when-hiring-a-bookkeeper/', '/bookkeeping-services/'],
+  ['/bookkeeping-basics-concepts-and-definitions-you-need-for-your-business/', '/10-tips-for-better-small-business-bookkeeping/'],
+  ['/bookkeepers-accountants-and-cfos-your-guide-to-financial-service-roles-and-which-of-them-your-business-needs/', '/whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant/'],
+  ['/business-activity-and-tax-tips/', '/bas/'],
+  ['/learn-about-your-small-business-tax-obligations-and-how-to-prepare-for-it/', '/individual-tax-services/'],
+  ['/tax-returns-101-what-you-need-to-know-about-lodging-a-late-or-outstanding-return/', '/individual-tax-services/'],
+  ['/tax-offsets-and-how-you-can-use-it-to-benefit-your-small-business/', '/individual-tax-services/'],
+  ['/4-tax-season-tips-for-small-business-owners/', '/individual-tax-services/'],
+  ['/blog/page/2/', '/blog/'],
   ['/sitemap_index.xml', '/sitemap.xml'],
   ['/page-sitemap.xml', '/sitemap.xml'],
   ['/post-sitemap.xml', '/sitemap.xml'],
@@ -110,11 +137,8 @@ const KEEP = [
   '/whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant/',
   '/6-common-bookkeeping-mistakes-on-your-xero-file-and-how-to-avoid-them/',
   '/10-tips-for-better-small-business-bookkeeping/',
-  '/7-effective-management-tips-for-the-modern-finance-department/',
   '/5-crucial-factors-to-consider-when-checking-your-business-financial-health/',
-  '/how-to-grow-your-business-10-tried-and-true-ways/',
   '/what-is-a-bank-reconciliation-and-why-does-your-business-need-it/',
-  '/bookkeeping-basics-concepts-and-definitions-you-need-for-your-business/',
   '/sitemap.xml', '/robots.txt',
 ];
 
@@ -138,4 +162,51 @@ test('www → apex, path preserved, single 301', () => {
 test('missing trailing slash is added (matches the indexed URLs)', () => {
   assert.equal(resolve(APEX, '/services-cfo').path, '/services-cfo/');
   assert.equal(resolve(APEX, '/who-we-are').path, '/who-we-are/');
+});
+
+// Every post in the old site's post-sitemap.xml (pulled 9 Dec 2026) must still resolve: kept, or redirected once.
+const OLD_POSTS = [
+  "/blog/",
+  "/becoming-a-bookkeeper-things-you-need-to-know-to-be-competitive-in-the-business/",
+  "/surviving-covid-19-a-blueprint-for-small-businesses/",
+  "/surviving-covid-19-blueprint-for-small-businesses/",
+  "/covid-19-government-stimulus-package-for-small-business/",
+  "/impact-of-covid-19-on-small-business-accounting/",
+  "/5-cost-cutting-tips-for-the-savvy-cfo-ceo/",
+  "/a-business-growth-planning-checklist/",
+  "/how-to-grow-your-business-10-tried-and-true-ways/",
+  "/how-a-board-can-influence-an-sme-business/",
+  "/cash-flow-management-tips-for-smes/",
+  "/business-dashboards-can-you-see-whats-coming-6/",
+  "/7-effective-management-tips-for-the-modern-finance-department/",
+  "/cashflow-forecasting-the-key-to-survival/",
+  "/your-finance-department-acquires-beyond-the-cloud-bookkeeping/",
+  "/top-5-tips-for-your-online-e-commerce-store-accounting/",
+  "/how-to-get-the-right-accounting-services-for-your-business/",
+  "/outsource-your-bookkeeping/",
+  "/keep-your-books-in-order-with-xero-bookkeeping-software/",
+  "/3-handy-tips-to-keep-in-mind-when-hiring-a-bookkeeper/",
+  "/bookkeeping-basics-concepts-and-definitions-you-need-for-your-business/",
+  "/bookkeepers-accountants-and-cfos-your-guide-to-financial-service-roles-and-which-of-them-your-business-needs/",
+  "/business-activity-and-tax-tips/",
+  "/learn-about-your-small-business-tax-obligations-and-how-to-prepare-for-it/",
+  "/tax-returns-101-what-you-need-to-know-about-lodging-a-late-or-outstanding-return/",
+  "/tax-offsets-and-how-you-can-use-it-to-benefit-your-small-business/",
+  "/4-tax-season-tips-for-small-business-owners/",
+  "/what-is-a-bank-reconciliation-and-why-does-your-business-need-it/",
+  "/whats-the-difference-between-a-bas-agent-a-tax-agent-and-an-accountant/",
+  "/6-common-bookkeeping-mistakes-on-your-xero-file-and-how-to-avoid-them/",
+  "/10-tips-for-better-small-business-bookkeeping/",
+  "/5-crucial-factors-to-consider-when-checking-your-business-financial-health/",
+  "/hiring-virtual-cfo-services/",
+  "/get-up-to-50000-towards-engaging-a-business-mentor-or-financial-advisor/",
+  "/bookkeeping-for-the-trades/"
+];
+
+test('every old blog post is kept or redirected (at most one hop)', () => {
+  for (const url of OLD_POSTS) {
+    const r = resolve(APEX, url);
+    assert.ok(r.hops.length <= 1, `${url} takes ${r.hops.length} hops`);
+    assert.ok(r.path.endsWith('/'), `${url} -> ${r.path}`);
+  }
 });

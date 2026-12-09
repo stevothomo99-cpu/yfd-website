@@ -94,7 +94,8 @@ tests/               redirect map, built-site checks, enquiry handler (npm test)
 
 - `public/` is build output, not committed. `npm install && npm test` builds and runs all checks (130+). Keep them passing.
 - **Page meta block** at the top of each page: `title`, `description` (both required), optional `noindex: true`,
-  optional `jsonld: org`. See the comment at the top of `scripts/build.mjs`.
+  optional `jsonld: org|courses`. Blog articles add `published`, `updated` (YYYY-MM-DD) and `headline`; the build then
+  emits Article structured data (author Steve Thomas, CA). New article = copy an existing one; add it to `/blog/`. See the comment at the top of `scripts/build.mjs`.
 - **To add a page:** create `src/pages/<slug>/index.html`, remove the slug from `PLANNED` in `tests/site.test.mjs`,
   update the structure table below. The sitemap updates itself.
 - Styles: one file, `src/assets/css/site.css`, CSS variables at the top. Reuse the existing patterns
@@ -217,7 +218,7 @@ opens a deal when a pipeline is configured. Honeypot field + 3-second minimum fi
 | `/accounts-receivable-payable-services-arap/` | AR/AP: explains "what is ARAP" (the searches it gets) then sells the service. 45 clicks, 4th-best page | **Built** |
 | `/individual-tax-services/` | "Tax returns, bundled with your books": company, trust, sole trader and individual returns via YFD's registered tax agent partners; YFD is the one point of contact. Absorbs small-business tax + income tax returns | **Built** |
 | `/xero-courses/` | Full course page: 3 courses, dual and Master Class packages, FAQ | **Built** (enrol links pending) |
-| `/blog/` + evergreen articles | Same slugs as today (list in brief §3) | To migrate |
+| `/blog/` + 5 articles | Lean blog (owner, 9 Dec 2026): BAS vs tax agent vs accountant; bank reconciliation; 6 Xero mistakes; 10 bookkeeping tips; financial health check. Same URLs, refreshed for 2026, by Steve Thomas CA. The other 29 posts 301 to the nearest page (COVID/dated → `/blog/`); a test checks every old post | **Built** |
 | `/ebs/` | Campaign page, `noindex` | To build |
 
 ## Redirect map (`vercel.json`)
@@ -328,6 +329,7 @@ Course content itself is in Articulate Rise; buyers are also in WordPress → Wo
 - Social: YFD Facebook `facebook.com/YourFinanceDept`, LinkedIn `linkedin.com/company/13583632/`, Instagram
   `instagram.com/yourfinancedepartment/`. SiteMargin's own Facebook is `facebook.com/profile.php?id=61591075967774`
   (not YFD's: keep it out of YFD's sameAs; add it to sitemargin.com.au instead).
+- 9 Dec 2026: blog migrated (lean: 5 refreshed articles, 29 posts redirected, blog index, Article schema).
 - 9 Dec 2026: sameAs (Facebook, LinkedIn, Instagram) in the org structured data; footer social links; Course
   structured data (ItemList) on `/xero-courses/`; HubSpot pipeline + owner set and verified.
 - 8 Dec 2026: SEO pass (fixes 1–3 of the review): titles/descriptions shortened and tested, search terms worked
