@@ -145,6 +145,7 @@ in every footer, and TPB on the BAS page aside.
   firm's site (davisandco.nz): never use it. Download the badge from Xero HQ → Partner Program → marketing/badges.
 - `Pictures/Trust Icons/YFD1 CA Logo.jpg` (CA ANZ) is NOT used: firm logo only if YFD is a registered CA practice.
 - `Pictures/Staff Head Shots` has photos of Joel and Kim (others are former staff: Mary Ann, Meryl, Roni, MB).
+  **Owner: add team photos only once ALL six are available** (Steve, Phil, Joel, Andre, Joshy, Kim); initials until then.
 
 ### Original plan
 
